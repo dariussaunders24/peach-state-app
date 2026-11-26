@@ -35,14 +35,16 @@ export default function Home() {
     }
 
     const userId = userData.user.id;
-    const { data: notificationData } = await supabase
-  .from("notifications")
-  .select("*")
-  .eq("user_id", userId)
-  .order("created_at", { ascending: false })
-  .limit(5);
 
-setNotifications(notificationData || []);
+    const { data: notificationData } = await supabase
+      .from("notifications")
+      .select("*")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(5);
+
+    setNotifications(notificationData || []);
+
     const storageKey = `welcomePanelDismissed:${userId}`;
     setWelcomeStorageKey(storageKey);
 
@@ -111,47 +113,52 @@ setNotifications(notificationData || []);
   return (
     <div className="space-y-8">
       {notifications.length > 0 && (
-  <section className="rounded-2xl border border-[#F28C52]/30 bg-black/40 p-5">
-    <h2 className="text-xl font-bold text-white">Notifications</h2>
+        <section className="rounded-2xl border border-[#F28C52]/30 bg-black/40 p-5">
+          <h2 className="text-xl font-bold text-white">
+            Notifications
+          </h2>
 
-    <div className="mt-4 space-y-3">
-      {notifications.map((notification: any) => (
-  <div
-    key={notification.id}
-    className="rounded-xl border border-white/10 bg-black/40 p-4"
-  >
-    <div className="flex items-start justify-between gap-3">
-      <div>
-        <p className="font-semibold text-[#F28C52]">
-          {notification.title}
-        </p>
+          <div className="mt-4 space-y-3">
+            {notifications.map((notification: any) => (
+              <div
+                key={notification.id}
+                className="rounded-xl border border-white/10 bg-black/40 p-4"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="font-semibold text-[#F28C52]">
+                      {notification.title}
+                    </p>
 
-        <p className="mt-1 text-sm text-gray-300">
-          {notification.message}
-        </p>
-      </div>
+                    <p className="mt-1 text-sm text-gray-300">
+                      {notification.message}
+                    </p>
+                  </div>
 
-      <button
-        onClick={async () => {
-          await supabase
-            .from("notifications")
-            .delete()
-            .eq("id", notification.id);
+                  <button
+                    onClick={async () => {
+                      await supabase
+                        .from("notifications")
+                        .delete()
+                        .eq("id", notification.id);
 
-          setNotifications((prev) =>
-            prev.filter((n) => n.id !== notification.id)
-          );
-        }}
-        className="text-xs text-gray-400 hover:text-red-400"
-      >
-        Dismiss
-      </button>
-    </div>
-  </div>
-))}
-    </div>
-  </section>
-)}
+                      setNotifications((prev) =>
+                        prev.filter(
+                          (n) => n.id !== notification.id
+                        )
+                      );
+                    }}
+                    className="text-xs text-gray-400 hover:text-red-400"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {showInstallBanner && (
         <section className="relative rounded-xl border border-[#F28C52]/30 bg-black/40 p-4">
           <button
@@ -167,9 +174,9 @@ setNotifications(notificationData || []);
             <span className="font-semibold text-[#F28C52]">
               Add this app to your phone:
             </span>{" "}
-            iPhone users, open in Safari, tap Share, then Add to Home Screen.
-            Android users, open in Chrome, tap the menu, then Add to Home
-            Screen.
+            iPhone users, open in Safari, tap Share, then Add
+            to Home Screen. Android users, open in Chrome,
+            tap the menu, then Add to Home Screen.
           </p>
         </section>
       )}
@@ -193,9 +200,9 @@ setNotifications(notificationData || []);
           </h1>
 
           <p className="mt-4 max-w-3xl text-gray-300">
-            You’re in. Finish setting up your profile and jump into your first
-            ride. This helps other members recognize you and your rig on the
-            trail.
+            You’re in. Finish setting up your profile and
+            jump into your first ride. This helps other
+            members recognize you and your rig on the trail.
           </p>
 
           <div className="mt-6 grid gap-3 md:grid-cols-4">
@@ -240,101 +247,153 @@ setNotifications(notificationData || []);
         </h1>
 
         <p className="mt-4 max-w-3xl text-gray-300">
-  Your home base for Peach State Off-Road and Overlanding. Manage your
-  profile & rig build, explore upcoming and past events, browse event galleries,
-  access educational resources, connect with members, view vendor
-  discounts, and shop official Peach State gear all in one place.
-</p>
+          Your home base for Peach State Off-Road and
+          Overlanding. Manage your profile &amp; rig build,
+          explore upcoming and past events, browse event
+          galleries, access educational resources, connect
+          with members, view vendor discounts, and shop
+          official Peach State gear all in one place.
+        </p>
 
-       <div className="mt-6 grid gap-4 md:grid-cols-3">
-  <a
-    href="/profiles"
-    className="rounded-xl border border-[#F28C52]/40 bg-[#F28C52] p-5 text-black transition hover:bg-[#C96A2C]"
-  >
-    <h3 className="text-lg font-bold">My Profile</h3>
-    <p className="mt-2 text-sm">
-      Manage your profile, rig setup, badges, and account info.
-    </p>
-  </a>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <a
+            href="/profiles"
+            className="rounded-xl border border-[#F28C52]/40 bg-[#F28C52] p-5 text-black transition hover:bg-[#C96A2C]"
+          >
+            <h3 className="text-lg font-bold">
+              My Profile
+            </h3>
 
-  <a
-    href="/events"
-    className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
-  >
-    <h3 className="text-lg font-bold text-[#F28C52]">Events</h3>
-    <p className="mt-2 text-sm text-gray-400">
-      RSVP for rides, view upcoming events, and trail details.
-    </p>
-  </a>
+            <p className="mt-2 text-sm">
+              Manage your profile, rig setup, badges, and
+              account info.
+            </p>
+          </a>
 
-  <a
-    href="/past-events"
-    className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
-  >
-    <h3 className="text-lg font-bold text-[#F28C52]">Past Events</h3>
-    <p className="mt-2 text-sm text-gray-400">
-      Browse previous rides, attendance, galleries, and routes.
-    </p>
-  </a>
+          <a
+            href="/thetrailhead"
+            className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
+          >
+            <h3 className="text-lg font-bold text-[#F28C52]">
+              The Trailhead
+            </h3>
 
-  <a
-    href="/gallery"
-    className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
-  >
-    <h3 className="text-lg font-bold text-[#F28C52]">Gallery</h3>
-    <p className="mt-2 text-sm text-gray-400">
-      View photos and videos shared from group rides and events.
-    </p>
-  </a>
+            <p className="mt-2 text-sm text-gray-400">
+              View The Trailhead’s event information,
+              featured rigs, vendors, and Offgrid.
+            </p>
+          </a>
 
-  <a
-    href="/resources"
-    className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
-  >
-    <h3 className="text-lg font-bold text-[#F28C52]">Resources</h3>
-    <p className="mt-2 text-sm text-gray-400">
-      Educational blogs, videos, beginner guides, and trail tips.
-    </p>
-  </a>
+          <a
+            href="/events"
+            className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
+          >
+            <h3 className="text-lg font-bold text-[#F28C52]">
+              Events
+            </h3>
 
-  <a
-    href="/members"
-    className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
-  >
-    <h3 className="text-lg font-bold text-[#F28C52]">Members</h3>
-    <p className="mt-2 text-sm text-gray-400">
-      Browse member profiles, rigs, badges, and builds.
-    </p>
-  </a>
+            <p className="mt-2 text-sm text-gray-400">
+              RSVP for rides, view upcoming events, and
+              trail details.
+            </p>
+          </a>
 
-  <a
-    href="/vendors"
-    className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
-  >
-    <h3 className="text-lg font-bold text-[#F28C52]">Vendors</h3>
-    <p className="mt-2 text-sm text-gray-400">
-      Access partner discounts, vendor info, and member perks.
-    </p>
-  </a>
+          <a
+            href="/past-events"
+            className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
+          >
+            <h3 className="text-lg font-bold text-[#F28C52]">
+              Past Events
+            </h3>
 
-  <a
-    href="/store"
-    className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
-  >
-    <h3 className="text-lg font-bold text-[#F28C52]">Store</h3>
-    <p className="mt-2 text-sm text-gray-400">
-      Shop Peach State Off-Road apparel, decals, and merchandise.
-    </p>
-  </a>
-</div>
+            <p className="mt-2 text-sm text-gray-400">
+              Browse previous rides, attendance, galleries,
+              and routes.
+            </p>
+          </a>
+
+          <a
+            href="/gallery"
+            className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
+          >
+            <h3 className="text-lg font-bold text-[#F28C52]">
+              Gallery
+            </h3>
+
+            <p className="mt-2 text-sm text-gray-400">
+              View photos and videos shared from group
+              rides and events.
+            </p>
+          </a>
+
+          <a
+            href="/resources"
+            className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
+          >
+            <h3 className="text-lg font-bold text-[#F28C52]">
+              Resources
+            </h3>
+
+            <p className="mt-2 text-sm text-gray-400">
+              Educational blogs, videos, beginner guides,
+              and trail tips.
+            </p>
+          </a>
+
+          <a
+            href="/members"
+            className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
+          >
+            <h3 className="text-lg font-bold text-[#F28C52]">
+              Members
+            </h3>
+
+            <p className="mt-2 text-sm text-gray-400">
+              Browse member profiles, rigs, badges, and
+              builds.
+            </p>
+          </a>
+
+          <a
+            href="/vendors"
+            className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
+          >
+            <h3 className="text-lg font-bold text-[#F28C52]">
+              Vendors
+            </h3>
+
+            <p className="mt-2 text-sm text-gray-400">
+              Access partner discounts, vendor info, and
+              member perks.
+            </p>
+          </a>
+
+          <a
+            href="/store"
+            className="rounded-xl border border-white/10 bg-black/40 p-5 transition hover:border-[#F28C52]"
+          >
+            <h3 className="text-lg font-bold text-[#F28C52]">
+              Store
+            </h3>
+
+            <p className="mt-2 text-sm text-gray-400">
+              Shop Peach State Off-Road apparel, decals,
+              and merchandise.
+            </p>
+          </a>
+        </div>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-white">Next Upcoming Event</h2>
+        <h2 className="text-2xl font-bold text-white">
+          Next Upcoming Event
+        </h2>
 
         {!nextEvent ? (
           <div className="rounded-xl border border-white/10 bg-black/30 p-5">
-            <p className="text-gray-400">No upcoming events scheduled yet.</p>
+            <p className="text-gray-400">
+              No upcoming events scheduled yet.
+            </p>
           </div>
         ) : (
           <div className="overflow-hidden rounded-2xl border border-[#F28C52]/30 bg-black/40">
@@ -353,9 +412,11 @@ setNotifications(notificationData || []);
                 {nextEvent.title}
               </h3>
 
-              {(nextEvent.public_location || nextEvent.location) && (
+              {(nextEvent.public_location ||
+                nextEvent.location) && (
                 <p className="mt-2 text-gray-300">
-                  {nextEvent.public_location || nextEvent.location}
+                  {nextEvent.public_location ||
+                    nextEvent.location}
                 </p>
               )}
 
@@ -367,7 +428,9 @@ setNotifications(notificationData || []);
 
               {nextEvent.event_date && (
                 <p className="mt-2 text-sm text-gray-400">
-                  {new Date(nextEvent.event_date).toLocaleString()}
+                  {new Date(
+                    nextEvent.event_date
+                  ).toLocaleString()}
                 </p>
               )}
 
@@ -385,7 +448,10 @@ setNotifications(notificationData || []);
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-bold text-white">Upcoming Events</h2>
+            <h2 className="text-2xl font-bold text-white">
+              Upcoming Events
+            </h2>
+
             <p className="mt-1 text-sm text-gray-400">
               A quick look at the next rides on the calendar.
             </p>
@@ -401,7 +467,9 @@ setNotifications(notificationData || []);
 
         {upcomingEvents.length === 0 ? (
           <div className="rounded-xl border border-white/10 bg-black/30 p-5">
-            <p className="text-gray-400">No upcoming events yet.</p>
+            <p className="text-gray-400">
+              No upcoming events yet.
+            </p>
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-3">
@@ -411,17 +479,23 @@ setNotifications(notificationData || []);
                 href="/events"
                 className="rounded-xl border border-[#F28C52]/20 bg-black/40 p-4 transition hover:border-[#F28C52]"
               >
-                <h3 className="font-bold text-white">{event.title}</h3>
+                <h3 className="font-bold text-white">
+                  {event.title}
+                </h3>
 
-                {(event.public_location || event.location) && (
+                {(event.public_location ||
+                  event.location) && (
                   <p className="mt-1 text-sm text-gray-300">
-                    {event.public_location || event.location}
+                    {event.public_location ||
+                      event.location}
                   </p>
                 )}
 
                 {event.event_date && (
                   <p className="mt-2 text-sm text-gray-400">
-                    {new Date(event.event_date).toLocaleDateString()}
+                    {new Date(
+                      event.event_date
+                    ).toLocaleDateString()}
                   </p>
                 )}
               </a>
