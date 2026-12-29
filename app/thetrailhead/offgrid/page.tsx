@@ -19,20 +19,20 @@ const weekend = [
     day: "SATURDAY / MARCH 6",
     title: "Choose your adventure.",
     activities: [
-      "9 AM: onX navigation workshop",
-      "10 AM: GMRS communications workshop",
-      "11 AM onward: optional easy, moderate and hard guided trail rides, vendors, kids’ activities and relaxed time at camp",
-      "6 PM: community chili dinner",
-      "7 PM: PSO first anniversary celebration, rig competition awards and planned prize giveaways",
-      "7:30 PM: campfire and music",
-      "9 PM: stargazing with a provided telescope; bring your own if you like (weather permitting)",
+      "onX navigation workshop",
+      "GMRS communications workshop",
+      "Optional easy, moderate and hard guided trail rides, vendors, kids’ activities and relaxed time at camp",
+      "Community chili dinner",
+      "PSO first anniversary celebration, rig competition awards and planned prize giveaways",
+      "Campfire and music",
+      "Stargazing with a provided telescope; bring your own if you like (weather permitting)",
     ],
   },
   {
     day: "SUNDAY / MARCH 7",
     title: "One more camp morning.",
     activities: [
-      "9 AM: Offgrid power and camp systems workshop",
+      "Offgrid power and camp systems workshop",
       "Coffee, pack up and say your goodbyes",
       "Help leave camp clean",
       "Head home with a few new friends",
@@ -79,7 +79,7 @@ const faqs = [
   {
     question: "When will the full schedule be available?",
     answer:
-      "The weekend program is listed above in Central Time. Guided ride departures and park check-in hours will be finalized before the event. Classes and rides are optional; Saturday afternoon is open camp time.",
+      "The planned weekend activities are listed above. Activity times, guided ride departures and park check-in hours will be finalized closer to the event. Classes and rides are optional; Saturday afternoon is open camp time.",
   },
 ];
 
@@ -176,13 +176,13 @@ export default function OffgridPage() {
           className="th-section-title"
           id="weekend-title"
         >
-          The weekend schedule
+          The weekend lineup
         </h2>
 
         <p className="th-section-description">
           Choose a trail ride, learn something new, or simply enjoy the weekend.
           All activities are optional. Saturday afternoon is open for trail rides,
-          visiting vendors, or relaxing at camp. All on-site times are Central Time.
+          visiting vendors, or relaxing at camp. Specific activity times will be shared closer to the event.
         </p>
 
         <div className="th-program">
