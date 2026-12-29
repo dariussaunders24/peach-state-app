@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { canCheckout } from "../../lib/offgrid-server";
-import { registrationWindow } from "../../lib/offgrid";
+import { ADMISSION_PRICES, registrationWindow } from "../../lib/offgrid";
 
 export const dynamic = "force-dynamic";
 
@@ -366,11 +366,11 @@ export default function OffgridPage() {
             <h3>Weekend camping pass</h3>
 
             <p className="th-price">
-              $50 <small>solo</small>
+              ${ADMISSION_PRICES.camping.solo / 100} <small>solo</small>
             </p>
 
             <p className="th-price-caption">
-              $90 for two · $40 each additional guest ages 11+
+              ${ADMISSION_PRICES.camping.duo / 100} for two · ${ADMISSION_PRICES.camping.additional / 100} each additional guest ages 11+
             </p>
           </article>
 
@@ -382,11 +382,11 @@ export default function OffgridPage() {
             <h3>Weekend event pass</h3>
 
             <p className="th-price">
-              $35 <small>solo</small>
+              ${ADMISSION_PRICES.cabin.solo / 100} <small>solo</small>
             </p>
 
             <p className="th-price-caption">
-              $60 for two · $25 each additional guest ages 11+
+              ${ADMISSION_PRICES.cabin.duo / 100} for two · ${ADMISSION_PRICES.cabin.additional / 100} each additional guest ages 11+
             </p>
           </article>
         </div>

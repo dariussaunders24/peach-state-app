@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ARRIVAL_OPTIONS, SHIRT_DESIGNS, SHIRT_SIZES, calculateTotal, money, validateRegistration, type CampOption, type Guest, type Registration, type Shirt } from "../../../lib/offgrid";
+import { ADMISSION_PRICES, ARRIVAL_OPTIONS, SHIRT_DESIGNS, SHIRT_SIZES, calculateTotal, money, validateRegistration, type CampOption, type Guest, type Registration, type Shirt } from "../../../lib/offgrid";
 const initialGuests:Guest[]=[{name:"",age:"paid"}];
 export default function RegistrationForm({enabled}:{enabled:boolean}){
   const [name,setName]=useState(""),[email,setEmail]=useState(""),[phone,setPhone]=useState("");
@@ -50,8 +50,8 @@ export default function RegistrationForm({enabled}:{enabled:boolean}){
       <label>Phone number<input type="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} required maxLength={40}/></label>
     </div></fieldset>
     <fieldset><legend>2. Choose your admission</legend><div className="th-offgrid-choice-grid">
-      <label className={camp==="camping"?"selected":""}><input type="radio" name="camp" value="camping" checked={camp==="camping"} onChange={()=>setCamp("camping")}/> <strong>Field camping + event</strong><span>$50 solo · $90 for two · $40 each additional age 11+</span><small>Includes Friday and Saturday nights of primitive camping.</small></label>
-      <label className={camp==="cabin"?"selected":""}><input type="radio" name="camp" value="cabin" checked={camp==="cabin"} onChange={()=>setCamp("cabin")}/> <strong>Cabin guest admission only</strong><span>$35 solo · $60 for two · $25 each additional age 11+</span><small>Reserve and pay for cabin lodging directly with AOP.</small></label>
+      <label className={camp==="camping"?"selected":""}><input type="radio" name="camp" value="camping" checked={camp==="camping"} onChange={()=>setCamp("camping")}/> <strong>Field camping + event</strong><span>${ADMISSION_PRICES.camping.solo / 100} solo · ${ADMISSION_PRICES.camping.duo / 100} for two · ${ADMISSION_PRICES.camping.additional / 100} each additional age 11+</span><small>Includes Friday and Saturday nights of primitive camping.</small></label>
+      <label className={camp==="cabin"?"selected":""}><input type="radio" name="camp" value="cabin" checked={camp==="cabin"} onChange={()=>setCamp("cabin")}/> <strong>Cabin guest admission only</strong><span>${ADMISSION_PRICES.cabin.solo / 100} solo · ${ADMISSION_PRICES.cabin.duo / 100} for two · ${ADMISSION_PRICES.cabin.additional / 100} each additional age 11+</span><small>Reserve and pay for cabin lodging directly with AOP.</small></label>
     </div>{camp==="cabin"&&<label className="th-offgrid-check"><input type="checkbox" checked={cabinAck} onChange={e=>setCabinAck(e.target.checked)} required/><span style={{flex:1,minWidth:0}}>I understand this admission does not reserve or pay for a cabin.</span></label>}
     <p>Children ages 10 and under are free. Optional trail fees: $20/day per person age 11+, paid directly to AOP.</p></fieldset>
     <fieldset><legend>3. Who is coming?</legend><p>Every attendee must be listed. Your admission includes you.</p>

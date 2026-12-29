@@ -19,7 +19,7 @@ export type Registration = {
   termsAccepted: true; cabinAcknowledged: boolean;
 };
 export const ADMISSION_PRICES = {
-  camping: { solo: 5000, duo: 9000, additional: 4000 },
+  camping: { solo: 4500, duo: 6500, additional: 3000 },
   cabin: { solo: 3500, duo: 6000, additional: 2500 },
 } as const;
 export const money = (cents: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(cents / 100);
