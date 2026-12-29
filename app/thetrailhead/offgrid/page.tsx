@@ -1,13 +1,9 @@
 import Link from "next/link";
 
-// Keep false while the event and PayPal storefront are drafts.
-// When ready, enter the real PSO event URL and change this to true.
-const registrationReady = false;
+import { canCheckout } from "../../lib/offgrid-server";
+import { registrationWindow } from "../../lib/offgrid";
 
-const appEventUrl: string = "";
-
-const paypalStorefrontUrl: string =
-  "https://www.paypal.com/ncp/payment/JPGU45A87CNJL";
+export const dynamic = "force-dynamic";
 
 const weekend = [
   {
@@ -16,25 +12,28 @@ const weekend = [
     activities: [
       "Arrival, check-in, and camp setup",
       "Meet your neighbors for the weekend",
-      "An outdoor movie and s’mores",
+      "Campfire, s’mores and a planned family movie",
     ],
   },
   {
     day: "SATURDAY / MARCH 6",
     title: "Choose your adventure.",
     activities: [
-      "Optional guided trail rides",
-      "Skills sessions and family activities",
-      "Saturday chili dinner",
-      "Under the Stars: acoustic music, campfires, and telescope viewing",
-      "S’mores and prize giveaways",
+      "9 AM: onX navigation workshop",
+      "10 AM: GMRS communications workshop",
+      "11 AM onward: optional easy, moderate and hard guided trail rides, vendors, kids’ activities and relaxed time at camp",
+      "6 PM: community chili dinner",
+      "7 PM: PSO first anniversary celebration, rig competition awards and planned prize giveaways",
+      "7:30 PM: campfire and music",
+      "9 PM: stargazing with a provided telescope; bring your own if you like (weather permitting)",
     ],
   },
   {
     day: "SUNDAY / MARCH 7",
     title: "One more camp morning.",
     activities: [
-      "Pack up and say your goodbyes",
+      "9 AM: Offgrid power and camp systems workshop",
+      "Coffee, pack up and say your goodbyes",
       "Help leave camp clean",
       "Head home with a few new friends",
     ],
@@ -50,27 +49,27 @@ const faqs = [
   {
     question: "Do I have to go trail riding?",
     answer:
-      "No. Guided rides are optional. You can spend the day enjoying camp, skills sessions, and time with the community. Ride difficulty, vehicle requirements, and sign-up details will be shared before the weekend.",
+      "No. Guided rides are optional, with easy, moderate and hard ride options subject to conditions, vehicle requirements and group availability. You can spend the day enjoying camp and the community. Ride interest during registration does not reserve a spot. Sign up on-site using the QR code at PSO check-in.",
   },
   {
     question: "Are trail fees included?",
     answer:
-      "No. Trail access is separate from your event pass and is paid directly to the park. Check the final registration information for the applicable fees.",
+      "No. Optional trail riding is $20 per person per day for ages 11 and up, paid directly to AOP. Children 10 and under ride free.",
   },
   {
     question: "Can I bring the family?",
     answer:
-      "Yes. Offgrid is family friendly, with simple activities for kids and time to enjoy camp together. The planned field-camping pass is for ages 10 and up, with children under 10 attending free. Include everyone in your registration when it opens.",
+      "Yes. Children 10 and under attend free, including the Saturday dinner and kids’ activities. Adults and children ages 11 and up need paid admission. Include everyone in your registration.",
   },
   {
     question: "Will there be cabins?",
     answer:
-      "Cabin options are being finalized alongside field camping. Cabin reservations and any required event admission will be explained when registration opens. Availability will be limited.",
+      "Cabin guest admission is available separately. Reserve and pay for cabin lodging directly with AOP; event admission does not reserve a cabin. Cabin rates and availability are determined by the park.",
   },
   {
     question: "How will registration and payment work?",
     answer:
-      "Registration will run through the PSO webapp, with payment through our PayPal storefront. An app RSVP alone does not complete payment. Links and final pass options will be available when registration opens.",
+      "Complete your party information, review the total and pay through the event registration page. Registration is confirmed after successful payment. Advance registration only; no admission sales at the gate.",
   },
   {
     question: "Can I bring my pet?",
@@ -80,15 +79,15 @@ const faqs = [
   {
     question: "When will the full schedule be available?",
     answer:
-      "The outline below describes the planned weekend. Exact class times, ride departures, check-in details, and the final program will be shared as planning is completed. Outdoor activities and telescope viewing depend on conditions.",
+      "The weekend program is listed above in Central Time. Guided ride departures and park check-in hours will be finalized before the event. Classes and rides are optional; Saturday afternoon is open camp time.",
   },
 ];
 
 export default function OffgridPage() {
-  const checkoutIsLive =
-    registrationReady &&
-    Boolean(appEventUrl.trim()) &&
-    Boolean(paypalStorefrontUrl.trim());
+  const checkoutIsLive = canCheckout();
+  const isPreview = process.env.NODE_ENV === "development";
+  const closed = registrationWindow() === "closed";
+  const registerLabel = closed ? "Registration closed" : "Registration opens January 10 at 10 AM ET";
 
   return (
     <div className="th-page th-offgrid-page">
@@ -99,7 +98,7 @@ export default function OffgridPage() {
         <div className="th-offgrid-hero-content">
           <div className="th-offgrid-hero-copy">
             <p className="th-eyebrow">
-              Peach State’s first-anniversary weekend
+              Camping • Overlanding • Community
             </p>
 
             <h1 id="offgrid-title">
@@ -108,23 +107,26 @@ export default function OffgridPage() {
             </h1>
 
             <p className="th-offgrid-lead">
-              Trade an afternoon at the meet for a weekend
-              at camp. Trails, new skills, a little
-              adventure, and the people who make this
-              community feel like home.
+              A weekend of camping, overlanding, outdoor education and time
+              spent together. Offgrid brings the community to camp, with
+              optional trail rides, practical workshops and room to relax.
+            </p>
+
+            <p className="th-offgrid-lead">
+              <strong>Join us at Offgrid 2027 as we celebrate the first anniversary of Peach State Off-Road &amp; Overlanding.</strong>
             </p>
 
             <div className="th-badges">
               <span className="th-badge">
-                March 5–7, 2027
+                March 5-7, 2027
               </span>
 
               <span className="th-badge">
-                Chattanooga area, Tennessee
+                Adventure Off Road Park · South Pittsburg, TN
               </span>
 
               <span className="th-badge">
-                Friday–Sunday
+                Friday-Sunday
               </span>
             </div>
 
@@ -135,15 +137,14 @@ export default function OffgridPage() {
               >
                 {checkoutIsLive
                   ? "Registration & passes"
-                  : "Registration opens December 15"}{" "}
-                <span aria-hidden="true">→</span>
+                  : registerLabel}
               </a>
 
               <a
                 href="#offgrid-weekend"
                 className="th-text-link"
               >
-                Explore the planned weekend ↓
+                Explore the weekend
               </a>
             </div>
           </div>
@@ -175,16 +176,13 @@ export default function OffgridPage() {
           className="th-section-title"
           id="weekend-title"
         >
-          Make yourself at camp.
+          The weekend schedule
         </h2>
 
         <p className="th-section-description">
-          Join us for Peach State Off-Road &amp;
-          Overlanding’s first-anniversary gathering.
-          Choose a trail ride, learn something new, or
-          simply enjoy the weekend. This is the planned
-          program; the detailed schedule is still being
-          finalized.
+          Choose a trail ride, learn something new, or simply enjoy the weekend.
+          All activities are optional. Saturday afternoon is open for trail rides,
+          visiting vendors, or relaxing at camp. All on-site times are Central Time.
         </p>
 
         <div className="th-program">
@@ -200,6 +198,51 @@ export default function OffgridPage() {
               </ul>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section
+        className="th-section th-offgrid-feature"
+        aria-labelledby="anniversary-title"
+        style={{
+          padding: "clamp(20px, 3vw, 28px)",
+          gap: 24,
+          alignItems: "center",
+        }}
+      >
+        <div>
+          <p className="th-eyebrow">A milestone worth celebrating</p>
+          <h2
+            className="th-section-title"
+            id="anniversary-title"
+            style={{ fontSize: "clamp(26px, 3vw, 36px)", lineHeight: 1.15 }}
+          >
+            One Year of Peach State Off-Road &amp; Overlanding
+          </h2>
+          <p>
+            Join us Saturday evening for a celebration of PSO's first year
+            of trail adventures, friendships and community. We'll share a
+            chili dinner, anniversary slideshow, rig awards and time around
+            the campfire. Everyone is welcome, whether you've been with
+            PSO from the beginning or are joining us for the first time.
+          </p>
+        </div>
+
+        <div className="th-offgrid-logo-wrap">
+          <img
+            src="/logo.png"
+            alt="Peach State Off-Road & Overlanding logo"
+            className="th-offgrid-logo"
+            style={{
+              maxWidth: 380,
+              maxHeight: "clamp(150px, 26vw, 250px)",
+              height: "auto",
+              width: "100%",
+              objectFit: "contain",
+            }}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </section>
 
@@ -224,11 +267,9 @@ export default function OffgridPage() {
           </h2>
 
           <p>
-            Gather for Saturday’s chili dinner, settle
-            in for acoustic music, and share a few
-            stories by the fire. When the sky
-            cooperates, take a closer look through the
-            telescope.
+            Join us for Saturday's community chili dinner, music and campfires.
+            A telescope will be provided for shared stargazing, weather permitting.
+            You're also welcome to bring your own telescope.
           </p>
         </div>
 
@@ -245,9 +286,55 @@ export default function OffgridPage() {
 
           <div>
             <strong>LOOK</strong>
-            <span>A little wonder after dark.</span>
+            <span>Telescope viewing, weather permitting.</span>
           </div>
         </div>
+      </section>
+
+      <section
+        className="th-section"
+        aria-labelledby="awards-title"
+      >
+        <p className="th-eyebrow">Celebrate creativity and community</p>
+
+        <h2 className="th-section-title" id="awards-title">
+          Giveaways &amp; Rig Competition
+        </h2>
+
+        <p className="th-section-description">
+          Show us how you make life off the grid work for you. Our judged
+          rig and camp competition recognizes practical, creative setups,
+          whether you are camping with a simple ground tent or a fully
+          equipped overland rig. Every eligible attending setup is
+          considered automatically. No sign-up is required.
+        </p>
+
+        <div className="th-program">
+          <article>
+            <p className="th-eyebrow">Category 01</p>
+            <h3>Best Camp Setup</h3>
+            <p>Organization, functionality, comfort and overall presentation.</p>
+          </article>
+
+          <article>
+            <p className="th-eyebrow">Category 02</p>
+            <h3>Best Offgrid Power Setup</h3>
+            <p>Practical, efficient and safely organized off-grid power solutions.</p>
+          </article>
+
+          <article>
+            <p className="th-eyebrow">Category 03</p>
+            <h3>Most Resourceful Setup</h3>
+            <p>Creative problem-solving and thoughtful use of gear, materials and budget.</p>
+          </article>
+        </div>
+
+        <p className="th-section-description">
+          One judged award per rig. Winners will be recognized during
+          Saturday evening's celebration. A separate free prize drawing
+          is also planned, with one entry and one drawing prize per eligible
+          rig. Winners must be present. No purchase necessary.
+        </p>
       </section>
 
       <section
@@ -266,66 +353,76 @@ export default function OffgridPage() {
         </h2>
 
         <p className="th-section-description">
-          Shared field camping brings the community
-          together. Cabin options are also being
-          finalized. The pass prices below are planned,
-          with final options confirmed before
-          registration opens.
+          Shared field camping brings the community together. Choose primitive camping
+          or cabin guest event admission. Cabin lodging is reserved and paid directly to AOP.
         </p>
 
         <div className="th-price-grid">
           <article className="th-price-card">
             <p className="th-eyebrow">
-              Planned early bird
+              Field camping + event
             </p>
 
             <h3>Weekend camping pass</h3>
 
             <p className="th-price">
-              $40{" "}
-              <small>per person, ages 10+</small>
+              $50 <small>solo</small>
             </p>
 
             <p className="th-price-caption">
-              December 15, 2026–January 15, 2027
+              $90 for two · $40 each additional guest ages 11+
             </p>
           </article>
 
           <article className="th-price-card">
             <p className="th-eyebrow">
-              Planned standard registration
+              Cabin guest admission only
             </p>
 
-            <h3>Weekend camping pass</h3>
+            <h3>Weekend event pass</h3>
 
             <p className="th-price">
-              $50{" "}
-              <small>per person, ages 10+</small>
+              $35 <small>solo</small>
             </p>
 
             <p className="th-price-caption">
-              January 16–February 20, 2027
+              $60 for two · $25 each additional guest ages 11+
             </p>
           </article>
         </div>
 
+        <h3 className="th-section-title" style={{ fontSize: "clamp(23px, 3vw, 30px)", marginTop: 30 }}>
+          Weekend admission and activities
+        </h3>
+
         <div
           className="th-included"
-          aria-label="Planned camping pass inclusions"
+          aria-label="Event pass inclusions"
         >
-          <p>Weekend field camping</p>
-          <p>Friday movie night</p>
-          <p>Skills classes and kids’ activities</p>
+          <p>Full weekend event admission</p>
+          <p>Two nights of primitive field camping with camping admission</p>
+          <p>Friday evening campfire and planned family movie</p>
+          <p>Saturday chili dinner, toppings, crackers and a cookie</p>
+          <p>onX Navigation class</p>
+          <p>GMRS Communications class</p>
+          <p>Offgrid Power &amp; Camp Systems class</p>
+          <p>Little Explorers scavenger hunt, nature bingo and trail badge craft</p>
+          <p>Three-category judged rig and camp competition</p>
+          <p>Free prize giveaways (no purchase necessary)</p>
+          <p>PSO first anniversary celebration and slideshow</p>
           <p>Friday and Saturday s’mores</p>
-          <p>Saturday chili dinner</p>
-          <p>Under the Stars gathering</p>
+          <p>Saturday campfire, music and stargazing with a provided telescope</p>
+          <p>Access to invited vendors and optional camp activities</p>
+          <p>Optional easy, moderate and hard guided trail rides (park trail fees separate)</p>
         </div>
 
         <p className="th-section-description">
-          Children under 10 attend free. Trail access is
-          separate and paid directly to the park. Cabin
-          booking terms and admission details will be
-          provided with registration.
+          Guided ride sign-ups take place on-site at PSO check-in using a QR code.
+          Ride interest during registration does not reserve a spot. Children ages
+          10 and under attend free and are included in the dinner
+          and family activities. Bring your own drinks and other meals. Optional
+          trail riding is $20 per day per person ages 11 and up, paid directly to
+          AOP. Cabin lodging and trail fees are not included in admission.
         </p>
       </section>
 
@@ -344,68 +441,45 @@ export default function OffgridPage() {
         >
           {checkoutIsLive
             ? "Register. Get your pass. Come camp."
-            : "Registration opens December 15, 2026."}
+            : registerLabel}
         </h2>
 
         <p>
-          Registration will take place in the PSO
-          webapp, with payment through our PayPal
-          storefront. Final pass options, cabin
-          information, and event details will be
-          available before registration opens.
+          Complete one registration for your party and then continue to payment.
+          Optional Trailhead and PSO shirt preorders are $25 each, S-XXL, picked up at the event.
         </p>
 
         <ol className="th-registration-steps">
           <li>
-            <strong>Register in the app.</strong>
-            Add your group’s information to the
-            Offgrid event.
+            <strong>Register your party.</strong>
+            Include every attendee, including free children.
           </li>
 
           <li>
-            <strong>Purchase your passes.</strong>
-            Use the PayPal button to complete your
-            payment.
+            <strong>Complete payment.</strong>
+            Registration is confirmed only after successful payment.
           </li>
 
           <li>
-            <strong>Keep your receipt.</strong>
-            Have your registration and payment details
-            available for check-in.
+            <strong>Check in at AOP first.</strong>
+            Sign AOP’s waiver at the office before entering, then complete paper PSO waivers and receive wristbands at the camp check-in station.
           </li>
         </ol>
 
-        {checkoutIsLive ? (
+        {checkoutIsLive || isPreview ? (
           <div className="th-actions">
-            <a
-              href={appEventUrl}
-              className="th-button"
-            >
-              Register in the PSO app{" "}
-              <span aria-hidden="true">→</span>
-            </a>
-
-            <a
-              href={paypalStorefrontUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="th-button th-button-secondary"
-            >
-              Purchase passes with PayPal{" "}
-              <span aria-hidden="true">↗</span>
-            </a>
+            <Link href="/thetrailhead/offgrid/register" className="th-button">
+              {checkoutIsLive ? "Register for Offgrid" : "Preview registration"}
+            </Link>
           </div>
         ) : (
-          <p className="th-status" role="status">
-            Registration and payment links are coming
-            soon.
-          </p>
+          <p className="th-status" role="status">{closed ? "No admission sales at the gate." : "Registration and payment open January 10."}</p>
         )}
 
         <p>
-          An app RSVP alone does not complete payment.
-          Registration is planned to close February 20,
-          2027.
+          Advance registration only. Closes February 20 at 11:59 PM Eastern.
+          Eligible admission refunds must be requested within seven days of purchase and no later than February 13 at 11:59 PM Eastern.
+          Shirts are final sale. <Link href="/thetrailhead/offgrid/rules">Read event rules and terms.</Link>
         </p>
       </section>
 
@@ -446,39 +520,25 @@ export default function OffgridPage() {
         >
           <div>
             <strong>
-              Follow the plans as they unfold.
+              Offgrid updates
             </strong>
 
             <small>
               Updates from The Trailhead on Facebook.
             </small>
           </div>
-
-          <span
-            className="th-arrow"
-            aria-hidden="true"
-          >
-            ↗
-          </span>
         </a>
 
         <Link href="/thetrailhead">
           <div>
             <strong>
-              Meet us before the weekend.
+              Monthly Trailhead meets
             </strong>
 
             <small>
               Explore the free monthly Trailhead meet.
             </small>
           </div>
-
-          <span
-            className="th-arrow"
-            aria-hidden="true"
-          >
-            ↗
-          </span>
         </Link>
       </div>
     </div>

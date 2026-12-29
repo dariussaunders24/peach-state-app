@@ -1201,3 +1201,32 @@
 @media (prefers-reduced-motion: reduce) {
   .th-site a { transition: none; }
 }
+/* Offgrid registration uses the existing mini-site palette. */
+.th-offgrid-form { display:grid; gap:20px; margin-top:24px; max-width:850px; }
+.th-offgrid-form fieldset { min-width:0; border:1px solid rgba(224,212,185,.30); padding:clamp(16px,3vw,26px); border-radius:15px; background:rgba(20,30,22,.44); }
+.th-offgrid-form legend { font-size:1.2rem; font-weight:800; padding:0 8px; color:#ede4d0; }
+.th-offgrid-form p { line-height:1.55; margin:12px 0; }
+.th-offgrid-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:14px; align-items:start; }
+.th-offgrid-form label:not(.th-offgrid-check) { display:flex; flex-direction:column; gap:6px; font-weight:600; }
+.th-offgrid-form input:not([type=checkbox]):not([type=radio]), .th-offgrid-form select { width:100%; min-height:44px; border:1px solid #81917b; border-radius:8px; padding:10px 12px; color:#181e17; background:#f6f2e8; }
+.th-offgrid-form label small { font-size:.85rem; font-weight:400; line-height:1.4; }
+.th-offgrid-choice-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); }
+.th-offgrid-choice-grid label { cursor:pointer; border:1px solid #829178; border-radius:12px; padding:16px; background:#263c2c; }
+.th-offgrid-choice-grid label.selected { outline:2px solid #ffd094; }
+.th-offgrid-choice-grid input { align-self:flex-start; }
+.th-offgrid-check { display:flex; align-items:flex-start; gap:10px; line-height:1.5; margin:14px 0; }
+.th-offgrid-check input { flex-shrink:0; width:18px; height:18px; margin-top:4px; accent-color:#b1ca9d; }
+.th-offgrid-check a { text-decoration:underline; display:inline; }
+.th-offgrid-guest { padding:10px 0; border-bottom:1px solid #677663; margin:8px 0; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.th-offgrid-guest.th-offgrid-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); align-items:end; }
+.th-offgrid-remove { cursor:pointer; text-decoration:underline; color:#f0bba7; font-size:.9rem; padding:8px; }
+.th-offgrid-total { background:#263c2c; border-radius:12px; padding:16px; color:#f1eadb; }
+.th-offgrid-total div { display:flex; justify-content:space-between; gap:12px; padding:6px 0; }
+.th-offgrid-total-final { border-top:1px solid #81917b; margin-top:8px; font-size:1.25rem; }
+.th-offgrid-error { color:#ffc0b1; font-weight:700; }
+.th-offgrid-form button:disabled { opacity:.55; cursor:not-allowed; }
+.th-offgrid-policy { line-height:1.7; max-width:900px; }
+.th-offgrid-policy h2 { font-size:1.4rem; font-weight:800; margin:28px 0 14px; }
+.th-offgrid-policy h3 { font-size:1.1rem; font-weight:700; margin:16px 0 8px; }
+.th-offgrid-policy p { margin:12px 0; }
+.th-offgrid-policy a { text-decoration:underline; }
