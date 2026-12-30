@@ -1,43 +1,75 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-
 import { canCheckout } from "../../lib/offgrid-server";
 import { ADMISSION_PRICES, registrationWindow } from "../../lib/offgrid";
+import "./offgrid-polish.css";
 
 export const dynamic = "force-dynamic";
+
+const eventUrl = "https://www.peachstateoffroad.com/thetrailhead/offgrid";
+const shareImage = "https://www.peachstateoffroad.com/offgrid-assets/social-preview.jpg";
+const description = "March 5-7, 2027 at Adventure Off Road Park. Reserved group camping, optional trail rides, practical overlanding workshops, community chili dinner and PSO's first anniversary. Camping from $45; kids 10 and under free.";
+
+export const metadata: Metadata = {
+  title: "The Trailhead: Offgrid 2027 | March 5-7",
+  description,
+  alternates: { canonical: eventUrl },
+  openGraph: {
+    type: "website",
+    title: "The Trailhead: Offgrid 2027",
+    description,
+    url: eventUrl,
+    siteName: "The Trailhead",
+    images: [{ url: shareImage, width: 1200, height: 630, alt: "The Trailhead Offgrid 2027, March 5-7 at Adventure Off Road Park" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Trailhead: Offgrid 2027",
+    description,
+    images: [shareImage],
+  },
+};
 
 const weekend = [
   {
     day: "FRIDAY / MARCH 5",
-    title: "Welcome to camp.",
-    activities: [
-      "Arrival, check-in, and camp setup",
-      "Meet your neighbors for the weekend",
-      "Campfire, s’mores and a planned family movie",
-    ],
+    title: "Settle into camp",
+    activities: ["Arrival, check-in and camp setup", "Meet your neighbors", "Campfires, s’mores and a planned family movie"],
   },
   {
     day: "SATURDAY / MARCH 6",
-    title: "Choose your adventure.",
+    title: "Make the day yours",
     activities: [
-      "onX navigation workshop",
-      "GMRS communications workshop",
-      "Optional easy, moderate and hard guided trail rides, kids’ activities and relaxed time at camp",
-      "Community chili dinner",
-      "PSO first anniversary celebration, rig competition awards and planned prize giveaways",
-      "Campfire and music",
-      "Stargazing with a provided telescope; bring your own if you like (weather permitting)",
+      "onX navigation and GMRS workshops",
+      "Optional easy, moderate and hard guided rides",
+      "Kids’ activities, rig judging and open camp time",
+      "Chili dinner, anniversary celebration and Under the Stars",
     ],
   },
   {
     day: "SUNDAY / MARCH 7",
-    title: "One more camp morning.",
-    activities: [
-      "Offgrid power and camp systems workshop",
-      "Coffee, pack up and say your goodbyes",
-      "Help leave camp clean",
-      "Head home with a few new friends",
-    ],
+    title: "One more camp morning",
+    activities: ["Offgrid Power & Camp Systems workshop", "Coffee and conversations", "Pack up, leave camp clean and head home"],
   },
+];
+
+const highlights = [
+  { title: "Life at camp", items: ["Full weekend admission", "Two nights of primitive camping with a camping pass", "A designated group camping area reserved for Offgrid attendees", "Plenty of unstructured time to relax"] },
+  { title: "Adventure & skills", items: ["onX Navigation workshop", "GMRS Communications workshop", "Offgrid Power & Camp Systems workshop", "Optional easy, moderate and hard guided trail rides (park fees separate)"] },
+  { title: "Food & family", items: ["Saturday chili dinner, toppings, crackers and a cookie", "Little Explorers scavenger hunt, nature bingo and trail badge craft", "Friday and Saturday campfires and s’mores", "Planned Friday family movie"] },
+  { title: "Community & celebration", items: ["Three-category judged rig and camp competition", "Free prize giveaways (no purchase necessary)", "PSO first anniversary celebration and slideshow", "Saturday music and stargazing with a provided telescope"] },
+];
+
+const competitions = [
+  { title: "Best Camp Setup", description: "Organization, functionality, comfort and presentation." },
+  { title: "Best Offgrid Power Setup", description: "Practical, efficient and safely organized power solutions." },
+  { title: "Most Resourceful Setup", description: "Creative problem-solving and thoughtful use of gear and budget." },
+];
+
+const photos = [
+  { src: "/offgrid-assets/trail.jpg", alt: "A community member’s overland Tacoma crossing a creek", caption: "Explore the trails" },
+  { src: "/offgrid-assets/camp.jpg", alt: "A member’s Toyota 4Runner with an awning and camp setup", caption: "Put your gear to use" },
+  { src: "/offgrid-assets/community.jpg", alt: "Peach State members gathered together on a previous ride", caption: "Find your people" },
 ];
 
 const faqs = [
@@ -90,461 +122,254 @@ export default function OffgridPage() {
   const registerLabel = closed ? "Registration closed" : "Registration opens January 10 at 10 AM ET";
 
   return (
-    <div className="th-page th-offgrid-page">
-      <section
-        className="th-offgrid-hero"
-        aria-labelledby="offgrid-title"
-      >
+    <div className="th-page th-offgrid-page th-offgrid-landing">
+      <section className="th-offgrid-hero" aria-labelledby="offgrid-title">
         <div className="th-offgrid-hero-content">
           <div className="th-offgrid-hero-copy">
-            <p className="th-eyebrow">
-              Reserved Group Camping • Overlanding • Community
-            </p>
-
-            <h1 id="offgrid-title">
-              <span>The Trailhead:</span>
-              OFFGRID
-            </h1>
-
-            <p className="th-offgrid-lead">
-              Pack the rig, put your camping gear to use and leave the everyday
-              routine behind. Spend a weekend in our dedicated camping area
-              reserved for Offgrid attendees, with optional trail rides,
-              practical workshops, campfires and time to enjoy good company.
-            </p>
-
-            <p className="th-offgrid-lead">
-              <strong>Join us at Offgrid 2027 as we celebrate the first anniversary of Peach State Off-Road &amp; Overlanding.</strong>
-            </p>
-
-            <div className="th-badges">
-              <span className="th-badge">
-                March 5-7, 2027
-              </span>
-
-              <span className="th-badge">
-                Adventure Off Road Park · South Pittsburg, TN
-              </span>
-
-              <span className="th-badge">
-                Friday-Sunday
-              </span>
+            <p className="th-eyebrow">Reserved group camping • Overlanding • Community</p>
+            <h1 id="offgrid-title"><span>The Trailhead:</span>OFFGRID</h1>
+            <div className="og-event-facts">
+              <strong>March 5-7, 2027</strong>
+              <span>Adventure Off Road Park | South Pittsburg, TN</span>
             </div>
-
+            <p className="th-offgrid-lead">
+              Pack the rig, put your camping gear to use and leave the everyday routine behind.
+              Enjoy a dedicated camping area reserved for Offgrid attendees, optional trail rides,
+              practical workshops, campfires and time with good company.
+            </p>
+            <p className="og-hero-anniversary">Featuring the first anniversary celebration of Peach State Off-Road &amp; Overlanding.</p>
+            <div className="og-hero-price">
+              <strong>${ADMISSION_PRICES.camping.solo / 100} solo</strong>
+              <strong>${ADMISSION_PRICES.camping.duo / 100} for two</strong>
+              <span>Kids 10 &amp; under free</span>
+            </div>
             <div className="th-actions">
-              <a
-                href="#offgrid-registration"
-                className="th-button"
-              >
-                {checkoutIsLive
-                  ? "Registration & passes"
-                  : registerLabel}
+              <a href="#offgrid-registration" className="th-button">
+                {checkoutIsLive ? "Register for Offgrid" : registerLabel}
               </a>
-
-              <a
-                href="#offgrid-weekend"
-                className="th-text-link"
-              >
-                Explore the weekend
-              </a>
+              <a href="#offgrid-pricing" className="th-text-link">View passes &amp; pricing</a>
             </div>
           </div>
-
           <div className="th-offgrid-logo-wrap">
-            <img
-              src="/offgrid-logo.png"
-              alt="The Trailhead: Offgrid logo"
-              width={1254}
-              height={1254}
-              className="th-offgrid-logo"
-              loading="eager"
-              decoding="async"
-            />
+            <img src="/offgrid-logo.png" alt="The Trailhead: Offgrid logo" width={1254} height={1254}
+              className="th-offgrid-logo" loading="eager" decoding="async" />
           </div>
         </div>
       </section>
 
-      <section
-        className="th-section"
-        id="offgrid-weekend"
-        aria-labelledby="weekend-title"
-      >
-        <p className="th-eyebrow">
-          Three days. One community.
-        </p>
+      <section className="og-photo-strip" aria-label="Our overlanding community">
+        {photos.map(photo => (
+          <figure key={photo.src}>
+            <img src={photo.src} alt={photo.alt} width={900} height={580} loading="eager" decoding="async" />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </section>
+      <p className="og-photo-credit">Real moments from previous rides and campouts with our community.</p>
 
-        <h2
-          className="th-section-title"
-          id="weekend-title"
-        >
-          The weekend lineup
-        </h2>
+      <nav className="og-section-nav" aria-label="Offgrid page sections">
+        <a href="#offgrid-pricing">Passes &amp; pricing</a>
+        <a href="#offgrid-weekend">Weekend lineup</a>
+        <a href="#offgrid-included">What's included</a>
+        <a href="#offgrid-questions">FAQ</a>
+      </nav>
 
+      <section className="th-section" id="offgrid-pricing" aria-labelledby="camping-title">
+        <p className="th-eyebrow">Settle in for the weekend</p>
+        <h2 className="th-section-title" id="camping-title">Your spot at camp</h2>
         <p className="th-section-description">
-          Spend the weekend outdoors at your own pace. Explore the trails,
-          learn practical skills or settle in at camp with family and friends.
-          All activities are optional. Saturday afternoon is open for trail rides
-          or relaxing at camp. Specific activity times will be shared closer to the event.
+          Our primitive field camping area is reserved exclusively for Offgrid attendees.
+          AOP will provide a dedicated field or private section of a larger field for our group.
+          Cabin lodging is booked and paid directly to AOP.
         </p>
+        <div className="th-price-grid og-prices">
+          {([
+            { kind: "camping", label: "Reserved group camping + event", title: "Weekend camping pass", description: "Includes two nights of reserved primitive field camping and weekend activities." },
+            { kind: "cabin", label: "Cabin guest admission only", title: "Weekend event pass", description: "Includes weekend activities. Cabin lodging is separate and paid directly to AOP." },
+          ] as const).map(option => (
+            <article className="th-price-card" key={option.kind}>
+              <p className="th-eyebrow">{option.label}</p>
+              <h3>{option.title}</h3>
+              <div className="og-price-pair">
+                <div><strong>${ADMISSION_PRICES[option.kind].solo / 100}</strong><span>Solo</span></div>
+                <div><strong>${ADMISSION_PRICES[option.kind].duo / 100}</strong><span>For two</span></div>
+              </div>
+              <p className="og-additional">${ADMISSION_PRICES[option.kind].additional / 100} each additional guest ages 11+</p>
+              <p className="og-pass-description">{option.description}</p>
+            </article>
+          ))}
+        </div>
+        <div className="og-price-notes">
+          <p><strong>Kids 10 and under attend free.</strong> Dinner and family activities are included. Register every attendee.</p>
+          <p><strong>Optional trail access is separate.</strong> $20/person/day for ages 11+, paid directly to AOP. Children 10 and under ride free.</p>
+        </div>
+        <div className="th-actions og-price-action">
+          <a className="th-button" href="#offgrid-registration">{checkoutIsLive ? "Get your pass" : "Registration details"}</a>
+        </div>
+      </section>
 
-        <div className="th-program">
-          {weekend.map((day) => (
+      <section className="th-section" id="offgrid-weekend" aria-labelledby="weekend-title">
+        <p className="th-eyebrow">Three days. One community.</p>
+        <h2 className="th-section-title" id="weekend-title">The weekend lineup</h2>
+        <p className="th-section-description">Explore, learn or slow down at camp. All activities are optional, and Saturday afternoon is kept open for the trails or relaxing. Specific activity times will be shared closer to the event.</p>
+        <div className="th-program og-program">
+          {weekend.map(day => (
             <article key={day.day}>
               <p className="th-eyebrow">{day.day}</p>
               <h3>{day.title}</h3>
-
-              <ul className="th-list">
-                {day.activities.map((activity) => (
-                  <li key={activity}>{activity}</li>
-                ))}
-              </ul>
+              <ul className="th-list">{day.activities.map(activity => <li key={activity}>{activity}</li>)}</ul>
             </article>
           ))}
         </div>
       </section>
 
-      <section
-        className="th-section th-offgrid-feature"
-        aria-labelledby="anniversary-title"
-        style={{
-          padding: "clamp(20px, 3vw, 28px)",
-          gap: 24,
-          alignItems: "center",
-        }}
-      >
-        <div>
-          <p className="th-eyebrow">A milestone worth celebrating</p>
-          <h2
-            className="th-section-title"
-            id="anniversary-title"
-            style={{ fontSize: "clamp(26px, 3vw, 36px)", lineHeight: 1.15 }}
-          >
-            One Year of Peach State Off-Road &amp; Overlanding
-          </h2>
-          <p>
-            Join us Saturday evening for a celebration of PSO's first year
-            of trail adventures, friendships and community. We'll share a
-            chili dinner, anniversary slideshow, rig awards and time around
-            the campfire. Everyone is welcome, whether you've been with
-            PSO from the beginning or are joining us for the first time.
-          </p>
-        </div>
-
-        <div className="th-offgrid-logo-wrap">
-          <img
-            src="/logo.png"
-            alt="Peach State Off-Road & Overlanding logo"
-            className="th-offgrid-logo"
-            style={{
-              maxWidth: 380,
-              maxHeight: "clamp(150px, 26vw, 250px)",
-              height: "auto",
-              width: "100%",
-              objectFit: "contain",
-            }}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </section>
-
-      <section
-        className="th-section th-offgrid-feature"
-        aria-labelledby="under-stars-title"
-      >
-        <div>
-          <p className="th-eyebrow">
-            The evening gathering
-          </p>
-
-          <h2
-            className="th-section-title"
-            id="under-stars-title"
-            style={{
-              fontSize: "clamp(30px, 4vw, 43px)",
-              lineHeight: 1.15,
-            }}
-          >
-            Under the Stars
-          </h2>
-
-          <p>
-            Join us for Saturday's community chili dinner, music and campfires.
-            A telescope will be provided for shared stargazing, weather permitting.
-            You're also welcome to bring your own telescope.
-          </p>
-        </div>
-
-        <div className="th-weekend-summary">
+      <section className="th-section og-evening" aria-labelledby="under-stars-title">
+        <div className="og-anniversary">
           <div>
-            <strong>EAT</strong>
-            <span>A shared Saturday dinner.</span>
+            <p className="th-eyebrow">A milestone worth celebrating</p>
+            <h2 className="th-section-title">One year of Peach State Off-Road &amp; Overlanding</h2>
+            <p>Saturday evening, join the community that built PSO for its first anniversary celebration, slideshow, rig awards and prize giveaways. Everyone is welcome.</p>
           </div>
-
+          <img src="/logo.png" alt="Peach State Off-Road & Overlanding" width={3456} height={576} loading="eager" decoding="async" />
+        </div>
+        <div className="og-stars">
+          <img src="/offgrid-assets/campfire.jpg" alt="Our community sharing a campfire during a previous Coalmont campout" width={800} height={500} loading="lazy" decoding="async" />
           <div>
-            <strong>STAY</strong>
-            <span>Campfires, music, and s’mores.</span>
-          </div>
-
-          <div>
-            <strong>LOOK</strong>
-            <span>Telescope viewing, weather permitting.</span>
+            <p className="th-eyebrow">Saturday evening</p>
+            <h2 className="th-section-title" id="under-stars-title">Under the Stars</h2>
+            <p>Gather for a community chili dinner, campfires, music and s’mores. Enjoy telescope viewing, weather permitting. A telescope will be provided, and you're welcome to bring your own.</p>
+            <div className="og-evening-tags"><span>Community dinner</span><span>Campfire &amp; music</span><span>Stargazing</span></div>
           </div>
         </div>
       </section>
 
-      <section
-        className="th-section"
-        aria-labelledby="awards-title"
-      >
+      <section className="th-section" id="offgrid-included" aria-labelledby="included-title">
+        <p className="th-eyebrow">A full weekend experience</p>
+        <h2 className="th-section-title" id="included-title">What's included</h2>
+        <div className="og-benefits">
+          {highlights.map(group => (
+            <article key={group.title}>
+              <h3>{group.title}</h3>
+              <ul className="th-list">{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+        <p className="og-fine-print">Guided ride interest during registration does not reserve a spot. Sign up on-site using the printed QR code at PSO check-in. Bring your own drinks and other meals. Cabin lodging and trail fees are separate.</p>
+      </section>
+
+      <section className="th-section" aria-labelledby="awards-title">
         <p className="th-eyebrow">Celebrate creativity and community</p>
-
-        <h2 className="th-section-title" id="awards-title">
-          Giveaways &amp; Rig Competition
-        </h2>
-
-        <p className="th-section-description">
-          Show us how you make life off the grid work for you. Our judged
-          rig and camp competition recognizes practical, creative setups,
-          whether you are camping with a simple ground tent or a fully
-          equipped overland rig. Every eligible attending setup is
-          considered automatically. No sign-up is required.
-        </p>
-
-        <div className="th-program">
-          <article>
-            <p className="th-eyebrow">Category 01</p>
-            <h3>Best Camp Setup</h3>
-            <p>Organization, functionality, comfort and overall presentation.</p>
-          </article>
-
-          <article>
-            <p className="th-eyebrow">Category 02</p>
-            <h3>Best Offgrid Power Setup</h3>
-            <p>Practical, efficient and safely organized off-grid power solutions.</p>
-          </article>
-
-          <article>
-            <p className="th-eyebrow">Category 03</p>
-            <h3>Most Resourceful Setup</h3>
-            <p>Creative problem-solving and thoughtful use of gear, materials and budget.</p>
-          </article>
+        <h2 className="th-section-title" id="awards-title">Giveaways &amp; rig competition</h2>
+        <p className="th-section-description">Show us how you make life off the grid work for you, whether you camp with a simple ground tent or a fully equipped overland rig. Every eligible attending setup is considered automatically, with no sign-up required.</p>
+        <div className="th-program og-program og-awards">
+          {competitions.map((category, index) => (
+            <article key={category.title}>
+              <p className="th-eyebrow">Category 0{index + 1}</p>
+              <h3>{category.title}</h3>
+              <p>{category.description}</p>
+            </article>
+          ))}
         </div>
-
-        <p className="th-section-description">
-          One judged award per rig. Winners will be recognized during
-          Saturday evening's celebration. A separate free prize drawing
-          is also planned, with one entry and one drawing prize per eligible
-          rig. Winners must be present. No purchase necessary.
-        </p>
-      </section>
-
-      <section
-        className="th-section"
-        aria-labelledby="camping-title"
-      >
-        <p className="th-eyebrow">
-          Settle in for the weekend
-        </p>
-
-        <h2
-          className="th-section-title"
-          id="camping-title"
-        >
-          Your spot at camp.
-        </h2>
-
-        <p className="th-section-description">
-          Our primitive field camping area is reserved exclusively for Offgrid
-          attendees. AOP will provide a dedicated field or a private section
-          of a larger field for our group. Choose reserved group camping or
-          cabin guest event admission. Cabin lodging is reserved and paid
-          directly to AOP.
-        </p>
-
-        <div className="th-price-grid">
-          <article className="th-price-card">
-            <p className="th-eyebrow">
-              Reserved group camping + event
-            </p>
-
-            <h3>Weekend camping pass</h3>
-
-            <p className="th-price">
-              ${ADMISSION_PRICES.camping.solo / 100} <small>solo</small>
-            </p>
-
-            <p className="th-price-caption">
-              ${ADMISSION_PRICES.camping.duo / 100} for two · ${ADMISSION_PRICES.camping.additional / 100} each additional guest ages 11+
-            </p>
-          </article>
-
-          <article className="th-price-card">
-            <p className="th-eyebrow">
-              Cabin guest admission only
-            </p>
-
-            <h3>Weekend event pass</h3>
-
-            <p className="th-price">
-              ${ADMISSION_PRICES.cabin.solo / 100} <small>solo</small>
-            </p>
-
-            <p className="th-price-caption">
-              ${ADMISSION_PRICES.cabin.duo / 100} for two · ${ADMISSION_PRICES.cabin.additional / 100} each additional guest ages 11+
-            </p>
-          </article>
-        </div>
-
-        <h3 className="th-section-title" style={{ fontSize: "clamp(23px, 3vw, 30px)", marginTop: 30 }}>
-          Weekend admission and activities
-        </h3>
-
-        <div
-          className="th-included"
-          aria-label="Event pass inclusions"
-        >
-          <p>Full weekend event admission</p>
-          <p>Two nights in our reserved group camping area with camping admission</p>
-          <p>Friday evening campfire and planned family movie</p>
-          <p>Saturday chili dinner, toppings, crackers and a cookie</p>
-          <p>onX Navigation class</p>
-          <p>GMRS Communications class</p>
-          <p>Offgrid Power &amp; Camp Systems class</p>
-          <p>Little Explorers scavenger hunt, nature bingo and trail badge craft</p>
-          <p>Three-category judged rig and camp competition</p>
-          <p>Free prize giveaways (no purchase necessary)</p>
-          <p>PSO first anniversary celebration and slideshow</p>
-          <p>Friday and Saturday s’mores</p>
-          <p>Saturday campfire, music and stargazing with a provided telescope</p>
-          <p>Relaxed camp time and optional community activities</p>
-          <p>Optional easy, moderate and hard guided trail rides (park trail fees separate)</p>
-        </div>
-
-        <p className="th-section-description">
-          Guided ride sign-ups take place on-site at PSO check-in using a QR code.
-          Ride interest during registration does not reserve a spot. Children ages
-          10 and under attend free and are included in the dinner
-          and family activities. Bring your own drinks and other meals. Optional
-          trail riding is $20 per day per person ages 11 and up, paid directly to
-          AOP. Cabin lodging and trail fees are not included in admission.
-        </p>
+        <p className="og-fine-print">One judged award per rig. Winners are recognized Saturday evening. A free prize drawing is also planned: one entry and one drawing prize per eligible rig. Winners must be present. No purchase necessary.</p>
       </section>
 
       <section
         className="th-section th-registration"
         id="offgrid-registration"
         aria-labelledby="registration-title"
+        style={{ padding: "clamp(18px, 2.5vw, 28px)" }}
       >
-        <p className="th-eyebrow">
-          Your weekend starts here
-        </p>
+        <p className="th-eyebrow">Your weekend starts here</p>
 
         <h2
           className="th-section-title"
           id="registration-title"
+          style={{ fontSize: "clamp(24px, 2.8vw, 34px)", marginBottom: 12 }}
         >
           {checkoutIsLive
-            ? "Register. Get your pass. Come camp."
+            ? "Register for Offgrid"
             : registerLabel}
         </h2>
 
-        <p>
-          Complete one registration for your party and then continue to payment.
-          Optional Trailhead and PSO shirt preorders are $25 each, S-XXL, picked up at the event.
-        </p>
-
-        <ol className="th-registration-steps">
-          <li>
-            <strong>Register your party.</strong>
-            Include every attendee, including free children.
-          </li>
-
-          <li>
-            <strong>Complete payment.</strong>
-            Registration is confirmed only after successful payment.
-          </li>
-
-          <li>
-            <strong>Check in at AOP first.</strong>
-            Sign AOP’s waiver at the office before entering, then complete paper PSO waivers and receive wristbands at the camp check-in station.
-          </li>
-        </ol>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+            gap: "12px 24px",
+            fontSize: 14,
+            lineHeight: 1.55,
+            color: "var(--th-muted)",
+          }}
+        >
+          <div>
+            <strong style={{ color: "var(--th-cream)", display: "block", marginBottom: 4 }}>
+              Get your weekend pass
+            </strong>
+            <p style={{ margin: 0 }}>
+              Register every attendee, including free children. Successful payment
+              confirms your registration. Optional $25 Trailhead and PSO shirts
+              (S-XXL) are available for event pickup.
+            </p>
+          </div>
+          <div>
+            <strong style={{ color: "var(--th-cream)", display: "block", marginBottom: 4 }}>
+              Arrive and check in
+            </strong>
+            <p style={{ margin: 0 }}>
+              Visit the AOP office first to sign the park waiver. Then complete
+              your paper PSO waivers and collect wristbands at camp check-in.
+            </p>
+          </div>
+        </div>
 
         {checkoutIsLive || isPreview ? (
-          <div className="th-actions">
+          <div className="th-actions" style={{ marginTop: 16 }}>
             <Link href="/thetrailhead/offgrid/register" className="th-button">
               {checkoutIsLive ? "Register for Offgrid" : "Preview registration"}
             </Link>
           </div>
-        ) : (
-          <p className="th-status" role="status">{closed ? "No admission sales at the gate." : "Registration and payment open January 10."}</p>
-        )}
-
-        <p>
-          Advance registration only. Closes February 20 at 11:59 PM Eastern.
-          Eligible admission refunds must be requested within seven days of purchase and no later than February 13 at 11:59 PM Eastern.
-          Shirts are final sale. <Link href="/thetrailhead/offgrid/rules">Read event rules and terms.</Link>
-        </p>
-      </section>
-
-      <section
-        className="th-section"
-        aria-labelledby="offgrid-questions-title"
-      >
-        <p className="th-eyebrow">Before you pack</p>
-
-        <h2
-          className="th-section-title"
-          id="offgrid-questions-title"
-        >
-          A few things to know.
-        </h2>
+        ) : null}
 
         <div
-          className="th-faq"
-          style={{ marginTop: 24 }}
+          style={{
+            borderTop: "1px solid var(--th-earth)",
+            marginTop: 16,
+            paddingTop: 12,
+            fontSize: 13,
+            lineHeight: 1.6,
+            color: "var(--th-muted)",
+          }}
         >
-          {faqs.map((faq) => (
+          <p style={{ margin: "0 0 5px" }}>
+            <strong style={{ color: "var(--th-cream)" }}>
+              Advance registration only. Closes February 20 at 11:59 PM Eastern.
+            </strong>
+          </p>
+          <p style={{ margin: 0 }}>
+            Eligible admission refunds must be requested within seven days of
+            purchase and no later than February 13 at 11:59 PM Eastern. Shirts are
+            final sale. <Link href="/thetrailhead/offgrid/rules">Read event rules and terms.</Link>
+          </p>
+        </div>
+      </section>
+
+
+      <section className="th-section" id="offgrid-questions" aria-labelledby="offgrid-questions-title">
+        <p className="th-eyebrow">Before you pack</p>
+        <h2 className="th-section-title" id="offgrid-questions-title">A few things to know</h2>
+        <div className="th-faq" style={{ marginTop: 18 }}>
+          {faqs.map(faq => (
             <details key={faq.question}>
               <summary>{faq.question}</summary>
-
-              <div className="th-faq-answer">
-                {faq.answer}
-              </div>
+              <div className="th-faq-answer">{faq.answer}</div>
             </details>
           ))}
         </div>
       </section>
 
       <div className="th-section th-bottom-links">
-        <a
-          href="https://www.facebook.com/thetrailhead.ga"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div>
-            <strong>
-              Offgrid updates
-            </strong>
-
-            <small>
-              Updates from The Trailhead on Facebook.
-            </small>
-          </div>
-        </a>
-
-        <Link href="/thetrailhead">
-          <div>
-            <strong>
-              Monthly Trailhead meets
-            </strong>
-
-            <small>
-              Explore the free monthly Trailhead meet.
-            </small>
-          </div>
-        </Link>
+        <a href="https://www.facebook.com/thetrailhead.ga" target="_blank" rel="noopener noreferrer"><div><strong>Offgrid updates</strong><small>Updates from The Trailhead on Facebook.</small></div></a>
+        <Link href="/thetrailhead"><div><strong>Monthly Trailhead meets</strong><small>Explore the free monthly Trailhead meet.</small></div></Link>
       </div>
     </div>
   );

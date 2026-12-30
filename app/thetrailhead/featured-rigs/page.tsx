@@ -2,7 +2,6 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
-import heic2any from "heic2any";
 
 const MAX_PHOTOS = 4;
 const MIN_PHOTOS = 2;
@@ -68,6 +67,7 @@ export default function FeaturedRigsPage() {
     let source: Blob = file;
 
     if (isHeic) {
+      const { default: heic2any } = await import("heic2any");
       const converted = await heic2any({
         blob: file,
         toType: "image/jpeg",
