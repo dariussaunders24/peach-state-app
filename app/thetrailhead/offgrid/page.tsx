@@ -21,7 +21,7 @@ const weekend = [
     activities: [
       "onX navigation workshop",
       "GMRS communications workshop",
-      "Optional easy, moderate and hard guided trail rides, vendors, kids’ activities and relaxed time at camp",
+      "Optional easy, moderate and hard guided trail rides, kids’ activities and relaxed time at camp",
       "Community chili dinner",
       "PSO first anniversary celebration, rig competition awards and planned prize giveaways",
       "Campfire and music",
@@ -98,7 +98,7 @@ export default function OffgridPage() {
         <div className="th-offgrid-hero-content">
           <div className="th-offgrid-hero-copy">
             <p className="th-eyebrow">
-              Camping • Overlanding • Community
+              Reserved Group Camping • Overlanding • Community
             </p>
 
             <h1 id="offgrid-title">
@@ -107,9 +107,10 @@ export default function OffgridPage() {
             </h1>
 
             <p className="th-offgrid-lead">
-              A weekend of camping, overlanding, outdoor education and time
-              spent together. Offgrid brings the community to camp, with
-              optional trail rides, practical workshops and room to relax.
+              Pack the rig, put your camping gear to use and leave the everyday
+              routine behind. Spend a weekend in our dedicated camping area
+              reserved for Offgrid attendees, with optional trail rides,
+              practical workshops, campfires and time to enjoy good company.
             </p>
 
             <p className="th-offgrid-lead">
@@ -180,9 +181,10 @@ export default function OffgridPage() {
         </h2>
 
         <p className="th-section-description">
-          Choose a trail ride, learn something new, or simply enjoy the weekend.
-          All activities are optional. Saturday afternoon is open for trail rides,
-          visiting vendors, or relaxing at camp. Specific activity times will be shared closer to the event.
+          Spend the weekend outdoors at your own pace. Explore the trails,
+          learn practical skills or settle in at camp with family and friends.
+          All activities are optional. Saturday afternoon is open for trail rides
+          or relaxing at camp. Specific activity times will be shared closer to the event.
         </p>
 
         <div className="th-program">
@@ -353,14 +355,17 @@ export default function OffgridPage() {
         </h2>
 
         <p className="th-section-description">
-          Shared field camping brings the community together. Choose primitive camping
-          or cabin guest event admission. Cabin lodging is reserved and paid directly to AOP.
+          Our primitive field camping area is reserved exclusively for Offgrid
+          attendees. AOP will provide a dedicated field or a private section
+          of a larger field for our group. Choose reserved group camping or
+          cabin guest event admission. Cabin lodging is reserved and paid
+          directly to AOP.
         </p>
 
         <div className="th-price-grid">
           <article className="th-price-card">
             <p className="th-eyebrow">
-              Field camping + event
+              Reserved group camping + event
             </p>
 
             <h3>Weekend camping pass</h3>
@@ -400,7 +405,7 @@ export default function OffgridPage() {
           aria-label="Event pass inclusions"
         >
           <p>Full weekend event admission</p>
-          <p>Two nights of primitive field camping with camping admission</p>
+          <p>Two nights in our reserved group camping area with camping admission</p>
           <p>Friday evening campfire and planned family movie</p>
           <p>Saturday chili dinner, toppings, crackers and a cookie</p>
           <p>onX Navigation class</p>
@@ -412,7 +417,7 @@ export default function OffgridPage() {
           <p>PSO first anniversary celebration and slideshow</p>
           <p>Friday and Saturday s’mores</p>
           <p>Saturday campfire, music and stargazing with a provided telescope</p>
-          <p>Access to invited vendors and optional camp activities</p>
+          <p>Relaxed camp time and optional community activities</p>
           <p>Optional easy, moderate and hard guided trail rides (park trail fees separate)</p>
         </div>
 
