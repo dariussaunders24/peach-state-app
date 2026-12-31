@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { Resend } from "resend";
-import { calculateTotal, isUuid, money, OFFGRID_EMAIL, Registration } from "../../../lib/offgrid";
+import { isUuid, money, OFFGRID_EMAIL, CAMP_LABELS, SETUP_LABELS, DINNER_PRICES, OFFGRID_VENUE, OFFGRID_ADDRESS, Registration } from "../../../lib/offgrid";
 import { getOffgridDb, getOffgridStripe, isTestCheckout } from "../../../lib/offgrid-server";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -19,13 +19,23 @@ export async function POST(req:Request) {
     if(!intentId) return reply(200,{received:true});
     try{
       const db=getOffgridDb();
-      const {data:row,error}=await db.from("offgrid_registrations").select("id,status,test_mode,admission_cents,total_cents,refunded_cents").eq("stripe_payment_intent",intentId).maybeSingle();
-      if(error) throw error;
+      const refundFields="id,status,test_mode,admission_cents,total_cents,refunded_cents,stripe_payment_intent,paid_at";
+      const lookup=await db.from("offgrid_registrations").select(refundFields).eq("stripe_payment_intent",intentId).maybeSingle();
+      if(lookup.error) throw lookup.error;
+      let row=lookup.data;
+      // Stripe does not guarantee event ordering. If the signed refund arrives
+      // before checkout completion, Charge metadata copied from our PaymentIntent
+      // lets us find the existing reservation without waiting on its paid webhook.
+      if(!row && charge.metadata?.purpose==="offgrid_2027" && isUuid(charge.metadata.registration_id)){
+        const fallback=await db.from("offgrid_registrations").select(refundFields).eq("id",charge.metadata.registration_id).maybeSingle();
+        if(fallback.error||!fallback.data)throw fallback.error||new Error("Offgrid refund registration missing.");
+        row=fallback.data;
+      }
       if(!row) return reply(200,{received:true}); // other PSO products use their own payment records
-      if(row.test_mode!==isTestCheckout()||charge.livemode===row.test_mode||charge.currency!=="usd"||charge.amount!==row.total_cents||charge.amount_refunded>row.total_cents) return reply(400,{error:"Refund reference mismatch."});
+      if(row.test_mode!==isTestCheckout()||charge.livemode===row.test_mode||charge.currency!=="usd"||charge.amount!==row.total_cents||charge.amount_refunded>row.total_cents||!charge.paid||(row.stripe_payment_intent&&row.stripe_payment_intent!==intentId)) return reply(400,{error:"Refund reference mismatch."});
       if(charge.amount_refunded<=row.refunded_cents)return reply(200,{received:true});
       const status=charge.amount_refunded>=row.admission_cents?"refunded":"review_required";
-      const {error:updateError}=await db.from("offgrid_registrations").update({status,refunded_cents:charge.amount_refunded,updated_at:new Date().toISOString()}).eq("id",row.id).lt("refunded_cents",charge.amount_refunded);
+      const {error:updateError}=await db.from("offgrid_registrations").update({status,stripe_payment_intent:intentId,paid_at:row.paid_at||new Date(charge.created*1000).toISOString(),refunded_cents:charge.amount_refunded,updated_at:new Date().toISOString()}).eq("id",row.id).lt("refunded_cents",charge.amount_refunded);
       if(updateError)throw updateError;
       return reply(200,{received:true});
     }catch{return reply(500,{error:"Refund synchronization failed; retry required."});}
@@ -40,6 +50,7 @@ export async function POST(req:Request) {
     if(error || !row) throw error || new Error("Registration missing.");
     if(row.test_mode!==isTestCheckout() || s.livemode===row.test_mode || (row.stripe_session_id && row.stripe_session_id!==s.id)) return reply(400,{error:"Payment reference mismatch."});
     if(event.type==="checkout.session.expired"){
+      if(s.status!=="expired" || s.payment_status==="paid")return reply(400,{error:"Unverified checkout expiry."});
       const {error:expireError}=await db.from("offgrid_registrations").update({status:"expired",stripe_session_id:s.id,updated_at:new Date().toISOString()}).eq("id",id).in("status",["checkout_started","pending_payment"]);
       if(expireError) throw expireError;
       return reply(200,{received:true});
@@ -50,6 +61,7 @@ export async function POST(req:Request) {
       return reply(400,{error:"Payment amount mismatch."});
     }
     if(["complimentary","refunded","partially_refunded","review_required"].includes(row.status)) return reply(200,{received:true});
+    if(row.status==="expired")console.error("Offgrid unexpected payment after definitive expiry; review immediately.");
     if(row.status!=="paid"){
       const {error:paidError}=await db.from("offgrid_registrations").update({status:"paid",stripe_session_id:s.id,stripe_payment_intent:typeof s.payment_intent==="string"?s.payment_intent:s.payment_intent?.id||null,paid_at:new Date(event.created*1000).toISOString(),updated_at:new Date().toISOString()}).eq("id",id).in("status",["checkout_started","pending_payment","expired"]);
       if(paidError) throw paidError;
@@ -63,21 +75,23 @@ export async function POST(req:Request) {
     const from=process.env.OFFGRID_EMAIL_FROM;
     if(!from || !process.env.RESEND_API_KEY) throw new Error("Offgrid email configuration missing.");
     const payload=paidRow.payload as Registration;
-    const counts=calculateTotal(payload);
+    const paid=payload.guests.filter(g=>g.age==="paid").length,children=payload.guests.length-paid;
+    const dinner=payload.dinner?.adult*DINNER_PRICES.adult+payload.dinner?.child*DINNER_PRICES.child || 0;
     const lines=[
       "Thanks for registering for The Trailhead: Offgrid!",
       "Registration ID: "+id,
-      "March 5-7, 2027 | Adventure Off Road Park, 1040 Ellis Cove Road, South Pittsburg, TN",
-      "Admission: "+(payload.camp==="camping"?"Field camping + event (Friday and Saturday nights)":"Cabin guest admission only; lodging must be booked and paid separately with AOP."),
-      `Guests: ${counts.paid} ages 11+, ${counts.children} children ages 10 and under`,
-      "Admission: "+money(paidRow.admission_cents),
+      "March 5-7, 2027 | "+OFFGRID_VENUE+", "+OFFGRID_ADDRESS,
+      "Camping: "+(CAMP_LABELS[payload.camp]||payload.camp),
+      "Setup: "+(SETUP_LABELS[payload.setup]||"Not specified")+(payload.trailerLength?" ("+payload.trailerLength+" ft trailer)":""),
+      `Guests: ${paid} ages 12+, ${children} children under 12`,
+      "Admission / camping: "+money(paidRow.admission_cents-dinner),
+      "Optional dinner: "+money(dinner)+` (${payload.dinner?.adult||0} age 12+, ${payload.dinner?.child||0} under 12)`,
       "Shirt preorders: "+money(paidRow.shirt_cents),
       ...payload.shirts.map(s=>`${s.quantity} × ${s.design}, size ${s.size} - event pickup, final sale`),
       "Total paid: "+money(paidRow.total_cents),
-      "Optional trail riding is separate: $20 per person/day ages 11+, paid to AOP. Ages 10 and under free.",
-      "Stop at the AOP office first to check in and sign its waiver. Then complete paper PSO waivers/guardian consent and receive wristbands at the PSO check-in station.",
-      "Saturday chili dinner is included. Bring your own beverages and other meals. All activities are optional; ride interest does not reserve a spot. Sign up for guided rides on-site using the QR code at PSO check-in.",
-      "Admission refund requests: within seven days of registration and no later than February 13 at 11:59 PM ET. Shirt preorders are final sale. Changes/additional passengers through February 20 at 11:59 PM ET.",
+      "Check in with PSO, sign paper waivers/guardian consent and collect wristbands. Detailed arrival instructions will be provided before the event.",
+      "Bring your own beverages and other meals. Activities are optional; ride interest is not a reservation. Sign up on-site at PSO check-in. Some optional rides may have separate fees.",
+      "Admission and dinner refund requests: within seven days of registration and no later than February 13 at 11:59 PM ET. Shirt preorders are final sale. Changes/additional passengers through February 20 at 11:59 PM ET.",
       "Questions or changes: "+OFFGRID_EMAIL,
       "See the current event page for the program, park rules and updates."
     ];

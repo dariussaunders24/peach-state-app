@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { canCheckout } from "../../lib/offgrid-server";
-import { ADMISSION_PRICES, registrationWindow } from "../../lib/offgrid";
+import { ADMISSION_PRICES, DINNER_PRICES, registrationWindow } from "../../lib/offgrid";
 import "./offgrid-polish.css";
+import OffgridCapacityCounter from "./OffgridCapacity";
 
 export const dynamic = "force-dynamic";
 
 const eventUrl = "https://www.peachstateoffroad.com/thetrailhead/offgrid";
-const shareImage = "https://www.peachstateoffroad.com/offgrid-assets/social-preview.jpg";
-const description = "March 5-7, 2027 at Adventure Off Road Park. Reserved group camping, optional trail rides, practical overlanding workshops, community chili dinner and PSO's first anniversary. Camping from $45; kids 10 and under free.";
+const shareImage = "https://www.peachstateoffroad.com/offgrid-assets/social-preview-skeenah.jpg";
+const description = "March 5-7, 2027 at Skeenah Creek Campground & Mill in Suches, GA. Private open field camping, creekside fishing, optional trail rides, practical workshops and PSO’s first anniversary. Camping from $40; children under 12 free. Limited to 40 attendee rigs.";
 
 export const metadata: Metadata = {
   title: "The Trailhead: Offgrid 2027 | March 5-7",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     description,
     url: eventUrl,
     siteName: "The Trailhead",
-    images: [{ url: shareImage, width: 1200, height: 630, alt: "The Trailhead Offgrid 2027, March 5-7 at Adventure Off Road Park" }],
+    images: [{ url: shareImage, width: 1200, height: 630, alt: "The Trailhead Offgrid 2027, March 5-7 in Suches, Georgia" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -43,7 +44,7 @@ const weekend = [
       "onX navigation and GMRS workshops",
       "Optional easy, moderate and hard guided rides",
       "Kids’ activities, rig judging and open camp time",
-      "Chili dinner, anniversary celebration and Under the Stars",
+      "Optional chili dinner, anniversary celebration and Under the Stars",
     ],
   },
   {
@@ -54,9 +55,9 @@ const weekend = [
 ];
 
 const highlights = [
-  { title: "Life at camp", items: ["Full weekend admission", "Two nights of primitive camping with a camping pass", "A designated group camping area reserved for Offgrid attendees", "Plenty of unstructured time to relax"] },
-  { title: "Adventure & skills", items: ["onX Navigation workshop", "GMRS Communications workshop", "Offgrid Power & Camp Systems workshop", "Optional easy, moderate and hard guided trail rides (park fees separate)"] },
-  { title: "Food & family", items: ["Saturday chili dinner, toppings, crackers and a cookie", "Little Explorers scavenger hunt, nature bingo and trail badge craft", "Friday and Saturday campfires and s’mores", "Planned Friday family movie"] },
+  { title: "Life at camp", items: ["Private open field camping for your selected night(s)", "Bathhouse and covered pavilion", "Creek, historic mill and waterfall", "Plenty of unstructured time to relax"] },
+  { title: "Adventure & skills", items: ["onX Navigation workshop", "GMRS Communications workshop", "Offgrid Power & Camp Systems workshop", "Optional easy, moderate and hard trail rides"] },
+  { title: "Food & family", items: ["Optional Saturday chili dinner preorder", "Little Explorers scavenger hunt, nature bingo and trail badge craft", "Friday and Saturday campfires and s’mores", "Family movie night under the stars"] },
   { title: "Community & celebration", items: ["Three-category judged rig and camp competition", "Free prize giveaways (no purchase necessary)", "PSO first anniversary celebration and slideshow", "Saturday music and stargazing with a provided telescope"] },
 ];
 
@@ -68,7 +69,7 @@ const competitions = [
 
 const photos = [
   { src: "/offgrid-assets/trail.jpg", alt: "A community member’s overland Tacoma crossing a creek", caption: "Explore the trails" },
-  { src: "/offgrid-assets/camp.jpg", alt: "A member’s Toyota 4Runner with an awning and camp setup", caption: "Put your gear to use" },
+  { src: "/offgrid-assets/skeenah-camp.webp", alt: "Overlanding rigs set up at Skeenah Creek Campground", caption: "Make camp your way" },
   { src: "/offgrid-assets/community.jpg", alt: "Peach State members gathered together on a previous ride", caption: "Find your people" },
 ];
 
@@ -84,29 +85,29 @@ const faqs = [
       "No. Guided rides are optional, with easy, moderate and hard ride options subject to conditions, vehicle requirements and group availability. You can spend the day enjoying camp and the community. Ride interest during registration does not reserve a spot. Sign up on-site using the QR code at PSO check-in.",
   },
   {
-    question: "Are trail fees included?",
+    question: "What does registration include?",
     answer:
-      "No. Optional trail riding is $20 per person per day for ages 11 and up, paid directly to AOP. Children 10 and under ride free.",
+      "Camping for your selected night(s) and event activities are included in your registration. Optional chili dinner and shirt preorders are available separately.",
   },
   {
     question: "Can I bring the family?",
     answer:
-      "Yes. Children 10 and under attend free, including the Saturday dinner and kids’ activities. Adults and children ages 11 and up need paid admission. Include everyone in your registration.",
+      "Yes. Children under 12 attend free and can join family activities. Ages 12 and up require paid admission. Optional chili dinner is available separately for all ages. Include everyone in your registration.",
   },
   {
-    question: "Will there be cabins?",
+    question: "What camping setups are welcome?",
     answer:
-      "Cabin guest admission is available separately. Reserve and pay for cabin lodging directly with AOP; event admission does not reserve a cabin. Cabin rates and availability are determined by the park.",
+      "Vehicle camping, rooftop tents, ground tents and overland trailers. Tell us your setup during registration so we can plan the space. This event offers private open field camping, not reserved RV hookups.",
   },
   {
     question: "How will registration and payment work?",
     answer:
-      "Complete your party information, review the total and pay through the event registration page. Registration is confirmed after successful payment. Advance registration only; no admission sales at the gate.",
+      "Complete your party information, review the total and pay through the event registration page. One registration covers one rig. Limited to 40 attendee rigs. A spot is temporarily held during checkout and registration is confirmed after successful payment. Advance registration only; no admission sales at the gate.",
   },
   {
     question: "Can I bring my pet?",
     answer:
-      "The weekend is planned as pet friendly. Owners are responsible for their pet’s behavior and cleanup. Final venue guidance will be included with the event information.",
+      "Yes, Skeenah is pet friendly. Keep pets under control, clean up after them and follow campground rules.",
   },
   {
     question: "When will the full schedule be available?",
@@ -123,26 +124,41 @@ export default function OffgridPage() {
 
   return (
     <div className="th-page th-offgrid-page th-offgrid-landing">
+          <section className="og-launch-film" aria-label="The Trailhead: Offgrid launch film">
+        <video
+          className="og-launch-video"
+          autoPlay
+          loop
+          playsInline
+          controls
+          preload="metadata"
+          poster="/offgrid-assets/launch-film-poster.jpg"
+          aria-label="The Trailhead: Offgrid cinematic trailer"
+        >
+          <source src="/offgrid-assets/launch-film.mp4" type="video/mp4" />
+          Your browser does not support video playback.
+        </video>
+      </section>
       <section className="th-offgrid-hero" aria-labelledby="offgrid-title">
         <div className="th-offgrid-hero-content">
           <div className="th-offgrid-hero-copy">
-            <p className="th-eyebrow">Reserved group camping • Overlanding • Community</p>
+            <p className="th-eyebrow">Private open field camping • Overlanding • Community</p>
             <h1 id="offgrid-title"><span>The Trailhead:</span>OFFGRID</h1>
             <div className="og-event-facts">
               <strong>March 5-7, 2027</strong>
-              <span>Adventure Off Road Park | South Pittsburg, TN</span>
+              <span>Skeenah Creek Campground &amp; Mill | Suches, GA</span>
             </div>
             <p className="th-offgrid-lead">
               Pack the rig, put your camping gear to use and leave the everyday routine behind.
-              Enjoy a dedicated camping area reserved for Offgrid attendees, optional trail rides,
-              practical workshops, campfires and time with good company.
+              Wake up in the North Georgia mountains, set up camp beside the creek, explore at your own pace, and spend time with good company. Enjoy optional trail rides, practical workshops and evenings around the fire.
             </p>
             <p className="og-hero-anniversary">Featuring the first anniversary celebration of Peach State Off-Road &amp; Overlanding.</p>
             <div className="og-hero-price">
-              <strong>${ADMISSION_PRICES.camping.solo / 100} solo</strong>
-              <strong>${ADMISSION_PRICES.camping.duo / 100} for two</strong>
-              <span>Kids 10 &amp; under free</span>
+              <strong>From ${ADMISSION_PRICES.friday.solo / 100} solo</strong>
+              <strong>From ${ADMISSION_PRICES.friday.duo / 100} for two</strong>
+              <span>Kids under 12 free</span>
             </div>
+            <OffgridCapacityCounter/>
             <div className="th-actions">
               <a href="#offgrid-registration" className="th-button">
                 {checkoutIsLive ? "Register for Offgrid" : registerLabel}
@@ -157,6 +173,8 @@ export default function OffgridPage() {
         </div>
       </section>
 
+  
+
       <section className="og-photo-strip" aria-label="Our overlanding community">
         {photos.map(photo => (
           <figure key={photo.src}>
@@ -165,10 +183,10 @@ export default function OffgridPage() {
           </figure>
         ))}
       </section>
-      <p className="og-photo-credit">Real moments from previous rides and campouts with our community.</p>
 
       <nav className="og-section-nav" aria-label="Offgrid page sections">
         <a href="#offgrid-pricing">Passes &amp; pricing</a>
+        <a href="#offgrid-destination">The destination</a>
         <a href="#offgrid-weekend">Weekend lineup</a>
         <a href="#offgrid-included">What's included</a>
         <a href="#offgrid-questions">FAQ</a>
@@ -178,14 +196,12 @@ export default function OffgridPage() {
         <p className="th-eyebrow">Settle in for the weekend</p>
         <h2 className="th-section-title" id="camping-title">Your spot at camp</h2>
         <p className="th-section-description">
-          Our primitive field camping area is reserved exclusively for Offgrid attendees.
-          AOP will provide a dedicated field or private section of a larger field for our group.
-          Cabin lodging is booked and paid directly to AOP.
+          Choose the night that works for you or stay the entire weekend. Our open field is reserved for Offgrid attendees, with access to the campground’s covered pavilion, bathhouse and outdoor spaces.
         </p>
         <div className="th-price-grid og-prices">
           {([
-            { kind: "camping", label: "Reserved group camping + event", title: "Weekend camping pass", description: "Includes two nights of reserved primitive field camping and weekend activities." },
-            { kind: "cabin", label: "Cabin guest admission only", title: "Weekend event pass", description: "Includes weekend activities. Cabin lodging is separate and paid directly to AOP." },
+            { kind: "friday", label: "Friday or Saturday", title: "One-night camping", description: "Choose Friday night or Saturday night during registration." },
+            { kind: "both", label: "Friday and Saturday", title: "Full weekend camping", description: "Stay both nights and enjoy the full Offgrid experience." },
           ] as const).map(option => (
             <article className="th-price-card" key={option.kind}>
               <p className="th-eyebrow">{option.label}</p>
@@ -194,17 +210,32 @@ export default function OffgridPage() {
                 <div><strong>${ADMISSION_PRICES[option.kind].solo / 100}</strong><span>Solo</span></div>
                 <div><strong>${ADMISSION_PRICES[option.kind].duo / 100}</strong><span>For two</span></div>
               </div>
-              <p className="og-additional">${ADMISSION_PRICES[option.kind].additional / 100} each additional guest ages 11+</p>
+              <p className="og-additional">${ADMISSION_PRICES[option.kind].additional / 100} each additional guest ages 12+</p>
               <p className="og-pass-description">{option.description}</p>
             </article>
           ))}
         </div>
         <div className="og-price-notes">
-          <p><strong>Kids 10 and under attend free.</strong> Dinner and family activities are included. Register every attendee.</p>
-          <p><strong>Optional trail access is separate.</strong> $20/person/day for ages 11+, paid directly to AOP. Children 10 and under ride free.</p>
+          <p><strong>Children under 12 attend free.</strong> Register every attendee. One registration reserves one of 40 rig spots for the event, regardless of camping nights.</p>
+          <p><strong>Saturday chili dinner is optional.</strong> Preorder for ${DINNER_PRICES.adult/100} ages 12+ or ${DINNER_PRICES.child/100} under 12. Shirts are available separately for $25 each.</p>
         </div>
         <div className="th-actions og-price-action">
           <a className="th-button" href="#offgrid-registration">{checkoutIsLive ? "Get your pass" : "Registration details"}</a>
+        </div>
+      </section>
+
+      <section className="th-section" id="offgrid-destination" aria-labelledby="destination-title">
+        <p className="th-eyebrow">A mountain retreat in Suches, Georgia</p>
+        <h2 className="th-section-title" id="destination-title">Explore at your own pace</h2>
+        <p className="th-section-description">Skeenah Creek Campground &amp; Mill is nestled beside a historic grist mill with a scenic waterfall. The campground is part of the experience, not just a place to park.</p>
+        <div className="og-destination-grid">
+          <div className="og-destination-photos"><img src="/offgrid-assets/skeenah-mill.webp" alt="Historic Skeenah mill and waterfall" width={800} height={500} loading="lazy" decoding="async"/><img src="/offgrid-assets/skeenah-mountains.webp" alt="Mountain scenery from the Skeenah campground gallery" width={800} height={500} loading="lazy" decoding="async"/></div>
+          <div>
+            <h3>Stay close to camp</h3>
+            <ul className="th-list"><li>Creekside fishing (valid fishing license and regulations as applicable)</li><li>Historic mill and scenic waterfall</li><li>Private open field camping, bathhouse and covered pavilion</li><li>Pet friendly and plenty of room to slow down</li></ul>
+            <h3>Venture a little farther</h3><p>Nearby hiking, waterfall walks, the Toccoa River Swinging Bridge and scenic mountain drives. Explore independently at your own pace.</p>
+            <p><strong>20 Skeenah Gap Road, Suches, GA 30572</strong></p><a className="th-text-link" href="https://skeenahcampground.com/" target="_blank" rel="noreferrer">Explore the campground</a>
+          </div>
         </div>
       </section>
 
@@ -237,7 +268,7 @@ export default function OffgridPage() {
           <div>
             <p className="th-eyebrow">Saturday evening</p>
             <h2 className="th-section-title" id="under-stars-title">Under the Stars</h2>
-            <p>Gather for a community chili dinner, campfires, music and s’mores. Enjoy telescope viewing, weather permitting. A telescope will be provided, and you're welcome to bring your own.</p>
+            <p>Bring your camp meal or preorder our chili dinner, then gather for campfires, music and s’mores. Enjoy telescope viewing, weather permitting. A telescope will be provided, and you're welcome to bring your own.</p>
             <div className="og-evening-tags"><span>Community dinner</span><span>Campfire &amp; music</span><span>Stargazing</span></div>
           </div>
         </div>
@@ -254,7 +285,7 @@ export default function OffgridPage() {
             </article>
           ))}
         </div>
-        <p className="og-fine-print">Guided ride interest during registration does not reserve a spot. Sign up on-site using the printed QR code at PSO check-in. Bring your own drinks and other meals. Cabin lodging and trail fees are separate.</p>
+        <p className="og-fine-print">Guided ride interest during registration does not reserve a spot. Sign up on-site using the printed QR code at PSO check-in. Bring your own drinks and other meals.</p>
       </section>
 
       <section className="th-section" aria-labelledby="awards-title">
@@ -303,7 +334,7 @@ export default function OffgridPage() {
         >
           <div>
             <strong style={{ color: "var(--th-cream)", display: "block", marginBottom: 4 }}>
-              Get your weekend pass
+              Get your camping pass
             </strong>
             <p style={{ margin: 0 }}>
               Register every attendee, including free children. Successful payment
@@ -316,19 +347,12 @@ export default function OffgridPage() {
               Arrive and check in
             </strong>
             <p style={{ margin: 0 }}>
-              Visit the AOP office first to sign the park waiver. Then complete
-              your paper PSO waivers and collect wristbands at camp check-in.
+              Check in with PSO, complete paper waivers and collect wristbands. We will share detailed arrival instructions before the event.
             </p>
           </div>
         </div>
 
-        {checkoutIsLive || isPreview ? (
-          <div className="th-actions" style={{ marginTop: 16 }}>
-            <Link href="/thetrailhead/offgrid/register" className="th-button">
-              {checkoutIsLive ? "Register for Offgrid" : "Preview registration"}
-            </Link>
-          </div>
-        ) : null}
+        <OffgridCapacityCounter checkoutEnabled={checkoutIsLive} preview={isPreview} showAction/>
 
         <div
           style={{
@@ -342,11 +366,11 @@ export default function OffgridPage() {
         >
           <p style={{ margin: "0 0 5px" }}>
             <strong style={{ color: "var(--th-cream)" }}>
-              Advance registration only. Closes February 20 at 11:59 PM Eastern.
+              Advance registration only. Limited to 40 attendee rigs. Closes when full or February 20 at 11:59 PM Eastern.
             </strong>
           </p>
           <p style={{ margin: 0 }}>
-            Eligible admission refunds must be requested within seven days of
+            Eligible admission and dinner refunds must be requested within seven days of
             purchase and no later than February 13 at 11:59 PM Eastern. Shirts are
             final sale. <Link href="/thetrailhead/offgrid/rules">Read event rules and terms.</Link>
           </p>
