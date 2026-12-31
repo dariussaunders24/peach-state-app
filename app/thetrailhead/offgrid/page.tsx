@@ -4,6 +4,7 @@ import { canCheckout } from "../../lib/offgrid-server";
 import { ADMISSION_PRICES, DINNER_PRICES, registrationWindow } from "../../lib/offgrid";
 import "./offgrid-polish.css";
 import OffgridCapacityCounter from "./OffgridCapacity";
+import OffgridFilm from "./OffgridFilm";
 
 export const dynamic = "force-dynamic";
 
@@ -55,7 +56,7 @@ const weekend = [
 ];
 
 const highlights = [
-  { title: "Life at camp", items: ["Private open field camping for your selected night(s)", "Bathhouse and covered pavilion", "Creek, historic mill and waterfall", "Plenty of unstructured time to relax"] },
+  { title: "Life at camp", items: ["Private open field camping for your selected night(s)", "Bathhouse and covered pavilion", "Creekside fishing, historic mill and waterfall", "Plenty of unstructured time to relax"] },
   { title: "Adventure & skills", items: ["onX Navigation workshop", "GMRS Communications workshop", "Offgrid Power & Camp Systems workshop", "Optional easy, moderate and hard trail rides"] },
   { title: "Food & family", items: ["Optional Saturday chili dinner preorder", "Little Explorers scavenger hunt, nature bingo and trail badge craft", "Friday and Saturday campfires and s’mores", "Family movie night under the stars"] },
   { title: "Community & celebration", items: ["Three-category judged rig and camp competition", "Free prize giveaways (no purchase necessary)", "PSO first anniversary celebration and slideshow", "Saturday music and stargazing with a provided telescope"] },
@@ -124,21 +125,7 @@ export default function OffgridPage() {
 
   return (
     <div className="th-page th-offgrid-page th-offgrid-landing">
-          <section className="og-launch-film" aria-label="The Trailhead: Offgrid launch film">
-        <video
-          className="og-launch-video"
-          autoPlay
-          loop
-          playsInline
-          controls
-          preload="metadata"
-          poster="/offgrid-assets/launch-film-poster.jpg"
-          aria-label="The Trailhead: Offgrid cinematic trailer"
-        >
-          <source src="/offgrid-assets/launch-film.mp4" type="video/mp4" />
-          Your browser does not support video playback.
-        </video>
-      </section>
+      <OffgridFilm />
       <section className="th-offgrid-hero" aria-labelledby="offgrid-title">
         <div className="th-offgrid-hero-content">
           <div className="th-offgrid-hero-copy">
@@ -150,7 +137,7 @@ export default function OffgridPage() {
             </div>
             <p className="th-offgrid-lead">
               Pack the rig, put your camping gear to use and leave the everyday routine behind.
-              Wake up in the North Georgia mountains, set up camp beside the creek, explore at your own pace, and spend time with good company. Enjoy optional trail rides, practical workshops and evenings around the fire.
+             Wake up in the North Georgia mountains, fish along the creek, explore scenic trails or simply unwind at camp. Enjoy optional trail rides, practical workshops and evenings around the fire.
             </p>
             <p className="og-hero-anniversary">Featuring the first anniversary celebration of Peach State Off-Road &amp; Overlanding.</p>
             <div className="og-hero-price">
