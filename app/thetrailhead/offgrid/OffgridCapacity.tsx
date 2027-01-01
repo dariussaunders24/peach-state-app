@@ -1,10 +1,10 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { OFFGRID_RIG_LIMIT, type OffgridAvailability } from "../../lib/offgrid";
+import { type OffgridPublicStatus } from "../../lib/offgrid";
 
 export function useOffgridAvailability() {
-  const [availability, setAvailability] = useState<OffgridAvailability | null>(null);
+  const [availability, setAvailability] = useState<OffgridPublicStatus | null>(null);
   const [unavailable, setUnavailable] = useState(false);
   const active = useRef<AbortController | null>(null);
   const refresh = useCallback(async () => {
@@ -16,10 +16,8 @@ export function useOffgridAvailability() {
         cache: "no-store", signal: controller.signal,
       });
       if (!response.ok) throw new Error("Unavailable");
-      const value: OffgridAvailability = await response.json();
-      if (value.limit !== OFFGRID_RIG_LIMIT ||
-          ![value.confirmed, value.held, value.remaining].every(v => Number.isInteger(v) && v >= 0) ||
-          value.confirmed + value.held + value.remaining !== value.limit) throw new Error("Invalid inventory");
+      const { status: value } = await response.json();
+      if (value !== "available" && value !== "temporarily_full" && value !== "sold_out") throw new Error("Invalid availability status");
       if (!controller.signal.aborted) { setAvailability(value); setUnavailable(false); }
     } catch {
       if (!controller.signal.aborted) { setAvailability(null); setUnavailable(true); }
@@ -43,49 +41,26 @@ export function useOffgridAvailability() {
   return { availability, unavailable, refresh };
 }
 
-export function OffgridCapacityReadout({ availability, unavailable }: {
-  availability: OffgridAvailability | null;
-  unavailable: boolean;
+export function OffgridRegistrationStatus({ availability }: {
+  availability: OffgridPublicStatus | null;
 }) {
-  const confirmedSoldOut = availability?.confirmed === OFFGRID_RIG_LIMIT;
-  const noAvailable = availability?.remaining === 0;
-  return (
-    <div role="status" aria-live="polite" style={{
-      border: "1px solid var(--th-earth)", borderRadius: 12,
-      padding: "12px 16px", margin: "14px 0", background: "rgba(0,0,0,0.16)",
-    }}>
-      <strong style={{ color: "var(--th-cream)", display: "block", fontSize: 19 }}>
-        {confirmedSoldOut ? "Sold out: 40 of 40 attendee rigs confirmed" :
-          availability ? availability.remaining + " of " + availability.limit + " rig spots left" :
-          "Limited to " + OFFGRID_RIG_LIMIT + " attendee rigs"}
-      </strong>
-      {availability && <progress aria-label="Attendee rig spots booked or held"
-        max={availability.limit} value={availability.confirmed + availability.held}
-        style={{ display: "block", width: "100%", margin: "8px 0", accentColor: "#db8244" }}/>}
-      <p style={{ fontSize: 13, color: "var(--th-muted)", margin: 0 }}>
-        {confirmedSoldOut ? "All attendee rig spots have been confirmed." :
-          noAvailable ? "All spots are booked or temporarily held in checkout. Check back for openings." :
-          unavailable ? "Live availability is temporarily unavailable. The 40-rig limit still applies." :
-          availability ? "Updated regularly. Spots are temporarily held during checkout; successful payment confirms your registration." :
-          "Checking live availability..."}
-      </p>
-    </div>
-  );
+  if (availability === "sold_out") return <p role="status" className="th-status">Registration is full.</p>;
+  if (availability === "temporarily_full") return <p role="status" className="th-status">New registrations are temporarily unavailable. Please check back later. If you already started checkout, return to your original checkout.</p>;
+  return null;
 }
 
-export default function OffgridCapacityCounter({ checkoutEnabled = false, preview = false, showAction = false }: {
-  checkoutEnabled?: boolean; preview?: boolean; showAction?: boolean;
+export default function OffgridRegistrationAction({ checkoutEnabled = false, preview = false }: {
+  checkoutEnabled?: boolean; preview?: boolean;
 }) {
-  const { availability, unavailable } = useOffgridAvailability();
-  const temporarilyFull = availability?.remaining === 0;
+  const { availability } = useOffgridAvailability();
+  if (!checkoutEnabled && !preview) return null;
   return <>
-    <OffgridCapacityReadout availability={availability} unavailable={unavailable}/>
-    {showAction && (checkoutEnabled || preview) &&
-      (temporarilyFull ? <p className="th-status">No new rig spots are available right now. If you already started payment, return to your original checkout.</p> :
-        <div className="th-actions" style={{ marginTop: 16 }}>
-          <Link href="/thetrailhead/offgrid/register" className="th-button">
-            {checkoutEnabled ? "Register for Offgrid" : "Preview registration"}
-          </Link>
-        </div>)}
+    <OffgridRegistrationStatus availability={availability}/>
+    {availability !== "sold_out" && availability !== "temporarily_full" &&
+      <div className="th-actions" style={{ marginTop: 16 }}>
+        <Link href="/thetrailhead/offgrid/register" className="th-button">
+          {checkoutEnabled ? "Register for Offgrid" : "Preview registration"}
+        </Link>
+      </div>}
   </>;
 }

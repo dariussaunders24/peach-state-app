@@ -48,6 +48,7 @@ export async function PATCH(req:Request){
           name:details.name,email:details.email,phone:details.phone,
           guests:details.guests,rigCount:details.rigCount,
           arrival:details.arrival,rideInterest:details.rideInterest,setup:details.setup,trailerLength:details.trailerLength,
+          lodgingReservationName:details.lodgingReservationName ?? row.payload.lodgingReservationName,
         });
       }catch(e){return reply(400,{error:e instanceof Error?e.message:"Invalid details."});}
       const oldTotals=calculateTotal(row.payload),newTotals=calculateTotal(revised);

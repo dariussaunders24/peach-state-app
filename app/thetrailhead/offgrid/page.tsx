@@ -3,7 +3,7 @@ import Link from "next/link";
 import { canCheckout } from "../../lib/offgrid-server";
 import { ADMISSION_PRICES, DINNER_PRICES, registrationWindow } from "../../lib/offgrid";
 import "./offgrid-polish.css";
-import OffgridCapacityCounter from "./OffgridCapacity";
+import OffgridRegistrationAction from "./OffgridCapacity";
 import OffgridFilm from "./OffgridFilm";
 
 export const dynamic = "force-dynamic";
@@ -56,7 +56,7 @@ const weekend = [
 ];
 
 const highlights = [
-  { title: "Life at camp", items: ["Private open field camping for your selected night(s)", "Bathhouse and covered pavilion", "Creekside fishing, historic mill and waterfall", "Plenty of unstructured time to relax"] },
+  { title: "Life at camp", items: ["Private open field camping for your selected night(s)", "Bathhouse and covered pavilion", "Historic mill, waterfall and creekside fishing below the falls", "Plenty of unstructured time to relax"] },
   { title: "Adventure & skills", items: ["onX Navigation workshop", "GMRS Communications workshop", "Offgrid Power & Camp Systems workshop", "Optional easy, moderate and hard trail rides"] },
   { title: "Food & family", items: ["Optional Saturday chili dinner preorder", "Little Explorers scavenger hunt, nature bingo and trail badge craft", "Friday and Saturday campfires and s’mores", "Family movie night under the stars"] },
   { title: "Community & celebration", items: ["Three-category judged rig and camp competition", "Free prize giveaways (no purchase necessary)", "PSO first anniversary celebration and slideshow", "Saturday music and stargazing with a provided telescope"] },
@@ -76,6 +76,10 @@ const photos = [
 
 const faqs = [
   {
+    question: "Are other private accommodations available?",
+    answer: (<><p>Yes. Skeenah offers a limited selection of private accommodations, subject to availability:</p><ul className="th-list"><li>Glamping Tent (sleeps 2): $50/night</li><li>Vintage Shasta (sleeps 2): $70/night</li><li>Bunkhouse (sleeps up to 6): $75/night</li><li>Red Dragon Cabin (two twin beds): $100/night + $50 cleaning fee</li><li>Tiny Home on the Hill (sleeps 2): $125/night + $50 cleaning fee</li></ul><p>Two-night minimum, plus applicable taxes. Pet policies vary by accommodation. Lodging must be booked and paid directly through Skeenah.</p><p><strong>Offgrid weekend admission for lodging guests:</strong> $30 solo, $50 for two, $15 each additional guest age 12+. Children under 12 attend free. Dinner and shirts are optional. After booking lodging, register separately and select the private accommodations option.</p><p>Call Brian at <a href="tel:7068385500">706-838-5500</a>. <a className="th-text-link" href="https://skeenahcampground.com/ways-to-stay" target="_blank" rel="noopener noreferrer">View photos and lodging details.</a> <Link className="th-text-link" href="/thetrailhead/offgrid/register">Offgrid registration.</Link></p></>),
+  },
+  {
     question: "Is this the same as the monthly Trailhead meet?",
     answer:
       "Offgrid is a separate, registered camping weekend. The regular monthly Trailhead meet remains free and open to the public.",
@@ -88,7 +92,7 @@ const faqs = [
   {
     question: "What does registration include?",
     answer:
-      "Camping for your selected night(s) and event activities are included in your registration. Optional chili dinner and shirt preorders are available separately.",
+      "Camping for your selected night(s) and event activities are included in camping admission. Optional chili dinner and shirt preorders are available separately.",
   },
   {
     question: "Can I bring the family?",
@@ -137,7 +141,7 @@ export default function OffgridPage() {
             </div>
             <p className="th-offgrid-lead">
               Pack the rig, put your camping gear to use and leave the everyday routine behind.
-             Wake up in the North Georgia mountains, fish along the creek, explore scenic trails or simply unwind at camp. Enjoy optional trail rides, practical workshops and evenings around the fire.
+             Wake up in the North Georgia mountains, fish below the waterfall, explore scenic trails or simply unwind at camp. Enjoy optional trail rides, practical workshops and evenings around the fire.
             </p>
             <p className="og-hero-anniversary">Featuring the first anniversary celebration of Peach State Off-Road &amp; Overlanding.</p>
             <div className="og-hero-price">
@@ -145,7 +149,6 @@ export default function OffgridPage() {
               <strong>From ${ADMISSION_PRICES.friday.duo / 100} for two</strong>
               <span>Kids under 12 free</span>
             </div>
-            <OffgridCapacityCounter/>
             <div className="th-actions">
               <a href="#offgrid-registration" className="th-button">
                 {checkoutIsLive ? "Register for Offgrid" : registerLabel}
@@ -183,7 +186,7 @@ export default function OffgridPage() {
         <p className="th-eyebrow">Settle in for the weekend</p>
         <h2 className="th-section-title" id="camping-title">Your spot at camp</h2>
         <p className="th-section-description">
-          Choose the night that works for you or stay the entire weekend. Our open field is reserved for Offgrid attendees, with access to the campground’s covered pavilion, bathhouse and outdoor spaces.
+          Choose the night that works for you or stay the entire weekend. Enjoy private open field camping, our covered pavilion, the heated bathhouse with hot showers, and the campground’s outdoor spaces. Friday-only campers are welcome to enjoy Saturday’s activities before departing that evening.
         </p>
         <div className="th-price-grid og-prices">
           {([
@@ -219,7 +222,7 @@ export default function OffgridPage() {
           <div className="og-destination-photos"><img src="/offgrid-assets/skeenah-mill.webp" alt="Historic Skeenah mill and waterfall" width={800} height={500} loading="lazy" decoding="async"/><img src="/offgrid-assets/skeenah-mountains.webp" alt="Mountain scenery from the Skeenah campground gallery" width={800} height={500} loading="lazy" decoding="async"/></div>
           <div>
             <h3>Stay close to camp</h3>
-            <ul className="th-list"><li>Creekside fishing (valid fishing license and regulations as applicable)</li><li>Historic mill and scenic waterfall</li><li>Private open field camping, bathhouse and covered pavilion</li><li>Pet friendly and plenty of room to slow down</li></ul>
+            <ul className="th-list"><li>Creekside fishing below the waterfall only (valid fishing license and regulations as applicable)</li><li>Historic mill and scenic waterfall</li><li>Private open field camping, bathhouse and covered pavilion</li><li>Pet friendly and plenty of room to slow down</li></ul>
             <h3>Venture a little farther</h3><p>Nearby hiking, waterfall walks, the Toccoa River Swinging Bridge and scenic mountain drives. Explore independently at your own pace.</p>
             <p><strong>20 Skeenah Gap Road, Suches, GA 30572</strong></p><a className="th-text-link" href="https://skeenahcampground.com/" target="_blank" rel="noreferrer">Explore the campground</a>
           </div>
@@ -339,7 +342,7 @@ export default function OffgridPage() {
           </div>
         </div>
 
-        <OffgridCapacityCounter checkoutEnabled={checkoutIsLive} preview={isPreview} showAction/>
+        {(checkoutIsLive || isPreview) && <OffgridRegistrationAction checkoutEnabled={checkoutIsLive} preview={isPreview}/>}
 
         <div
           style={{
